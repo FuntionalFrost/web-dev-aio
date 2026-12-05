@@ -157,13 +157,14 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22.x, 24.x]
+        node-version: [24.x, 26.x]
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          version: 10.x.x
-          run_install: false
+          version: 12.x
+          cache: true
+          require-lockfile: true
 
       - name: Setup Node.js \${{ matrix.node-version }}
         uses: actions/setup-node@v4

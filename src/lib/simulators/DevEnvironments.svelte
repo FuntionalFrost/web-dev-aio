@@ -60,8 +60,8 @@
 			name: 'Node.js 26 LTS',
 			category: 'JavaScript Runtime',
 			keyFeature:
-				'Native TypeScript type-stripping (node --experimental-strip-types), built-in SQLite engine, and permission model.',
-			commandSample: 'node --strip-types src/index.ts'
+				'Native TypeScript execution by default (zero-flag type stripping), built-in SQLite engine, and permission model.',
+			commandSample: 'node src/index.ts'
 		},
 		pnpm12: {
 			name: 'pnpm v12',

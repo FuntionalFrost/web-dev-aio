@@ -9,8 +9,8 @@
 		completedSteps = [];
 
 		const steps = [
-			'✓ Checkout Repository (actions/checkout@v4)',
-			'✓ Setup PNPM with cache (pnpm/action-setup@v4)',
+			'✓ Checkout Repository (actions/checkout@v7)',
+			'✓ Setup PNPM with cache (pnpm/setup@v3)',
 			'✓ Setup Node.js 26 LTS (actions/setup-node@v4)',
 			'✓ Install Dependencies: pnpm install --frozen-lockfile (1.2s)',
 			'✓ Type Check: pnpm check (0 errors)',
@@ -47,7 +47,7 @@
 			<div
 				class="flex items-center justify-between border-b border-slate-800 pb-2 text-sm text-slate-500 uppercase dark:text-slate-400"
 			>
-				<span>Workflow: CI & Quality Gate Matrix (Node 22, 24)</span>
+				<span>Workflow: CI & Quality Gate Matrix (Node 24, 26)</span>
 				<span
 					class={simulatedCiStatus === 'success'
 						? 'font-bold text-emerald-400'

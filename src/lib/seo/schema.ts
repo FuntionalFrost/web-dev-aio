@@ -53,7 +53,7 @@ export function buildJsonLd({
 			url: canonicalUrl,
 			image: ogImageUrl,
 			datePublished: '2026-01-15T00:00:00Z',
-			dateModified: '2026-09-17T00:00:00Z',
+			dateModified: '2026-12-05T00:00:00Z',
 			authorName: siteConfig.author?.name ?? 'Web Engine 2026 Team'
 		});
 
