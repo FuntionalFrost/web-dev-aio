@@ -532,7 +532,31 @@ export type AppType = typeof app;`
 		lang: 'typescript',
 		code: `import { timingSafeEqual, createHmac } from 'node:crypto';
 
-// Timing-Attack Safe HMAC-SHA256 Webhook Verification
+// 1. Server-Sent Events (SSE) Stream (HTTP/2 multiplexed, auto-reconnect)
+export function createSseResponse(signal: AbortSignal): Response {
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    start(controller) {
+      const timer = setInterval(() => {
+        const frame = \`event: tick\\ndata: \${JSON.stringify({ ts: Date.now() })}\\n\\n\`;
+        controller.enqueue(encoder.encode(frame));
+      }, 1000);
+      signal.addEventListener('abort', () => { clearInterval(timer); controller.close(); });
+    }
+  });
+  return new Response(stream, {
+    headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' }
+  });
+}
+
+// 2. Bidirectional WebSocket Upgrade (Edge / Cloudflare Workers / Bun)
+export function handleWebSocketUpgrade(request: Request): Response {
+  if (request.headers.get('Upgrade') !== 'websocket') return new Response('Expected WebSocket', { status: 426 });
+  // const pair = new WebSocketPair(); pair[1].accept(); ...
+  return new Response(null, { status: 101 });
+}
+
+// 3. Timing-Attack Safe HMAC-SHA256 Webhook Verification
 export function verifyWebhookSignature(
   rawBody: string,
   signatureHeader: string,
@@ -608,7 +632,14 @@ import { Pool } from 'pg';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 20 });
-export const dbPg = drizzlePg(pool);`
+export const dbPg = drizzlePg(pool);
+
+// 6. CLOUDFLARE D1 (Serverless Edge SQLite via Worker Binding — Zero Connection Strings)
+import { drizzle as drizzleD1 } from 'drizzle-orm/d1';
+
+export function getD1Db(env: { DB: D1Database }) {
+  return drizzleD1(env.DB);
+}`
 	},
 
 	'infra/redis-ratelimit': {
@@ -655,7 +686,24 @@ export const auth = betterAuth({
       rpName: 'Web Engine 2026'
     })
   ]
-});`
+});
+
+// 2. Stateless Asymmetric JWT (EdDSA via jose) for Service-to-Service / API Auth
+import { SignJWT, jwtVerify } from 'jose';
+
+export async function mintAccessJwt(sub: string, privateKey: CryptoKey) {
+  return await new SignJWT({ role: 'member' })
+    .setProtectedHeader({ alg: 'EdDSA' })
+    .setSubject(sub)
+    .setIssuer('https://web-engine26.pages.dev')
+    .setIssuedAt()
+    .setExpirationTime('15m')
+    .sign(privateKey);
+}
+
+export async function verifyAccessJwt(token: string, publicKey: CryptoKey) {
+  return await jwtVerify(token, publicKey, { issuer: 'https://web-engine26.pages.dev' });
+}`
 	},
 
 	'infra/storage-s3-r2': {
@@ -722,7 +770,22 @@ export const platformProfiles: DeploymentTarget[] = [
     bandwidthCost: 'Standard CDN bandwidth',
     idealFor: 'Edge middleware, static sites with dynamic edge rewrites'
   }
-];`
+];
+
+/* Recommended Deployment Configs:
+1. Cloudflare (wrangler.jsonc):
+   { "name": "app", "main": ".svelte-kit/cloudflare/_worker.js", "compatibility_flags": ["nodejs_compat"],
+     "d1_databases": [{ "binding": "DB", "database_name": "app-db" }],
+     "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "app-media" }] }
+
+2. Vercel (vercel.json):
+   { "regions": ["iad1", "fra1"], "headers": [{ "source": "/_app/immutable/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }] }
+
+3. Docker / Node (Multi-stage Dockerfile):
+   FROM node:26-alpine AS runner
+   COPY --from=builder /app/build ./build
+   CMD ["node", "build/index.js"]
+*/`
 	},
 
 	'operations/testing': {

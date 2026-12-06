@@ -13,6 +13,8 @@
 			egressCost: string;
 			deploySvelteKit: string;
 			deployNuxt: string;
+			configFile: string;
+			configSnippet: string;
 			pros: string[];
 		}
 	> = {
@@ -23,6 +25,15 @@
 			egressCost: 'Free ($0 / GB worldwide)',
 			deploySvelteKit: '@sveltejs/adapter-cloudflare',
 			deployNuxt: 'nitro.config.ts preset: "cloudflare-pages"',
+			configFile: 'wrangler.jsonc',
+			configSnippet: `{
+  "name": "web-app",
+  "main": ".svelte-kit/cloudflare/_worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [{ "binding": "DB", "database_name": "app-db" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "app-media" }]
+}`,
 			pros: [
 				'Zero cold starts across 300+ global edge locations',
 				'Included KV, D1 (SQLite), and R2 (S3-compatible storage)',
@@ -36,6 +47,17 @@
 			egressCost: 'Tiered bandwidth pricing',
 			deploySvelteKit: '@sveltejs/adapter-vercel',
 			deployNuxt: 'nitro.config.ts preset: "vercel"',
+			configFile: 'vercel.json',
+			configSnippet: `{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["iad1", "fra1"],
+  "headers": [
+    {
+      "source": "/_app/immutable/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}`,
 			pros: [
 				'Seamless git integration with automatic preview branches',
 				'First-class Incremental Static Regeneration (ISR)',
@@ -49,6 +71,15 @@
 			egressCost: 'Standard CDN bandwidth tiers',
 			deploySvelteKit: '@sveltejs/adapter-netlify',
 			deployNuxt: 'nitro.config.ts preset: "netlify"',
+			configFile: 'netlify.toml',
+			configSnippet: `[build]
+  command = "pnpm build"
+  publish = "build"
+
+[[headers]]
+  for = "/_app/immutable/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"`,
 			pros: [
 				'Powerful edge middleware and dynamic rewrites',
 				'Branch deploys and split testing out of the box',
@@ -131,6 +162,16 @@
 						<li>• {pro}</li>
 					{/each}
 				</ul>
+			</div>
+
+			<div class="space-y-1.5 border-t border-slate-200 pt-3 dark:border-slate-800">
+				<span class="text-sm font-bold text-slate-500 uppercase">
+					Recommended Config ({platforms[selectedPlatform].configFile}):
+				</span>
+				<pre
+					class="overflow-x-auto rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-indigo-300">{platforms[
+						selectedPlatform
+					].configSnippet}</pre>
 			</div>
 		</div>
 	</div>

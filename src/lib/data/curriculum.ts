@@ -339,29 +339,31 @@ export const curriculum: CurriculumModule[] = [
 		tech: [
 			'Server-Sent Events (SSE)',
 			'WebSockets',
+			'HTTP/2 & HTTP/3',
+			'gRPC / WebRTC',
 			'HMAC-SHA256',
-			'Timing-Safe Verify',
 			'Idempotency Keys'
 		],
 		description:
-			'Stream real-time telemetry over SSE and WebSockets, verify incoming webhook signatures with timing-safe HMAC, and prevent replay attacks.'
+			'Stream real-time telemetry over SSE and WebSockets, compare HTTP/2, HTTP/3, gRPC, and WebRTC transports, and verify webhook signatures with timing-safe HMAC.'
 	},
 	{
 		id: 'infra-databases-orm',
 		href: '/infra/databases-orm',
 		track: 'APIs & Data Architecture',
-		title: '20. Database Engines: Neon, Turso, libSQL, SQLite, PostgreSQL & postgres.js',
+		title: '20. Database Engines: Neon, Turso, libSQL, D1, SQLite & PostgreSQL',
 		category: 'Backend & Data',
 		tech: [
 			'Neon Serverless',
 			'Turso & libSQL',
+			'Cloudflare D1',
 			'postgres.js',
 			'SQLite & better-sqlite3',
 			'PostgreSQL (pg)',
 			'Drizzle ORM'
 		],
 		description:
-			'Architect high-performance data layers across Neon Serverless Postgres, Turso edge libSQL, postgres.js, embedded SQLite, and stateful PostgreSQL with Drizzle ORM.'
+			'Architect high-performance data layers across Neon Serverless Postgres, Turso edge libSQL, Cloudflare D1, postgres.js, embedded SQLite, and PostgreSQL with Drizzle ORM.'
 	},
 	{
 		id: 'infra-redis-ratelimit',
@@ -390,10 +392,11 @@ export const curriculum: CurriculumModule[] = [
 			'WebAuthn Passkeys',
 			'HttpOnly Cookies',
 			'Session Rotation',
+			'JWT (jose)',
 			'PKCE OAuth'
 		],
 		description:
-			'Implement passwordless biometric passkeys, secure HttpOnly cookie session rotation, and modular authentication plugins with Better Auth.'
+			'Implement passwordless biometric passkeys, secure HttpOnly cookie session rotation, stateless EdDSA JWT verification, and modular auth plugins with Better Auth.'
 	},
 	{
 		id: 'infra-storage-s3-r2',

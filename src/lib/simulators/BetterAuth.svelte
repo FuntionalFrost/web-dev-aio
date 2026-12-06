@@ -74,8 +74,8 @@
 		{ id: 'verified', title: '3. Verified', description: 'Attestation Verified' }
 	];
 
-	// 3. GitHub Apps vs OAuth vs Passkey Strategy Matrix
-	type AuthModelKey = 'github_app' | 'github_oauth' | 'passkey' | 'password';
+	// 3. GitHub Apps vs OAuth vs Passkey vs JWT Strategy Matrix
+	type AuthModelKey = 'github_app' | 'github_oauth' | 'passkey' | 'jwt' | 'password';
 	let selectedAuthModel = $state<AuthModelKey>('github_app');
 
 	const authModelSpecs: Record<
@@ -123,6 +123,18 @@
 				'Immune to phishing and credential stuffing attacks',
 				'Biometric verification (TouchID, FaceID, Windows Hello)',
 				'Native Web Standards browser API'
+			]
+		},
+		jwt: {
+			name: 'Stateless JWT (EdDSA / jose)',
+			type: 'Signed JSON Web Token (Bearer / Header)',
+			securityScore: '92% (Short-Lived + Asymmetric)',
+			liability: 'Cannot be revoked before exp without a Redis denylist',
+			bestFor: 'Microservice-to-microservice auth, short-lived API access tokens (5–15m)',
+			pros: [
+				'Zero database lookup required to verify signature & claims (sub, iss, exp)',
+				'EdDSA / RS256 public-key verification across decoupled edge services',
+				'Pair with stateful HttpOnly refresh cookies for browser sessions'
 			]
 		},
 		password: {
@@ -266,8 +278,8 @@
 <!-- Simulator 3: GitHub Apps vs OAuth Apps vs Auth Models -->
 <LabCard title="Authentication Architecture & GitHub Integration" badge="Identity Strategy">
 	<div class="space-y-4 font-mono text-sm">
-		<div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-			{#each ['github_app', 'github_oauth', 'passkey', 'password'] as const as ak (ak)}
+		<div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+			{#each ['github_app', 'github_oauth', 'passkey', 'jwt', 'password'] as const as ak (ak)}
 				<button
 					onclick={() => (selectedAuthModel = ak)}
 					class="rounded-xl border p-2.5 text-center text-sm font-bold transition {selectedAuthModel ===

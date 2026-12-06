@@ -1,7 +1,7 @@
 <script lang="ts">
 	import LabCard from '#lib/components/LabCard.svelte';
 
-	type DbEngine = 'neon' | 'turso' | 'postgresjs' | 'sqlite' | 'postgres';
+	type DbEngine = 'neon' | 'turso' | 'd1' | 'postgresjs' | 'sqlite' | 'postgres';
 
 	interface EngineProfile {
 		id: DbEngine;
@@ -42,6 +42,19 @@
 			summary:
 				'Distributed database powered by libSQL (open-source fork of SQLite). Supports embedded local replicas where reads execute in sub-millisecond local memory while writes propagate to primary clusters.',
 			codeSample: `import { createClient } from '@libsql/client';\nimport { drizzle } from 'drizzle-orm/libsql';\n\nconst client = createClient({\n  url: process.env.TURSO_DATABASE_URL ?? 'file:local.db',\n  authToken: process.env.TURSO_AUTH_TOKEN,\n  syncUrl: process.env.TURSO_SYNC_URL\n});\nexport const db = drizzle(client);`
+		},
+		d1: {
+			id: 'd1',
+			name: 'Cloudflare D1',
+			badge: 'Worker-Native Edge SQLite',
+			dialect: 'SQLite',
+			transport: 'Native Cloudflare Worker Binding (env.DB) — Zero Sockets',
+			coldStart: '0ms (In-Isolate Binding)',
+			edgeCompatibility: 'Native Cloudflare Workers & Pages Functions',
+			replication: 'Global Read Replication with Bookmark Sessions',
+			summary:
+				'Cloudflare’s serverless SQLite database bound directly to your Worker isolate via wrangler.jsonc. Requires zero connection strings, TCP pools, or external credentials.',
+			codeSample: `import { drizzle } from 'drizzle-orm/d1';\n\n// Bind via wrangler.jsonc: "d1_databases": [{ "binding": "DB", ... }]\nexport function getDb(env: { DB: D1Database }) {\n  return drizzle(env.DB);\n}`
 		},
 		postgresjs: {
 			id: 'postgresjs',
@@ -122,7 +135,7 @@
 <LabCard title="Database Architecture Matrix" badge="Engine Evaluator">
 	<div class="space-y-4 font-mono text-sm sm:text-base">
 		<!-- Engine Selector Tabs -->
-		<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+		<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
 			{#each Object.keys(ENGINE_PROFILES) as DbEngine[] as engineKey (engineKey)}
 				{@const p = ENGINE_PROFILES[engineKey]}
 				<button
