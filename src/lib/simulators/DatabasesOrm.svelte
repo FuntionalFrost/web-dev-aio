@@ -6,8 +6,9 @@
 	interface EngineProfile {
 		id: DbEngine;
 		name: string;
+		shortName: string;
 		badge: string;
-		dialect: 'PostgreSQL' | 'LibSQL (SQLite)' | 'SQLite' | 'PostgreSQL';
+		dialect: 'PostgreSQL' | 'libSQL' | 'Edge SQLite' | 'SQLite';
 		transport: string;
 		coldStart: string;
 		edgeCompatibility: string;
@@ -20,6 +21,7 @@
 		neon: {
 			id: 'neon',
 			name: 'Neon Serverless Postgres',
+			shortName: 'Neon',
 			badge: 'Serverless HTTP / WS',
 			dialect: 'PostgreSQL',
 			transport: 'Stateless HTTP Query Proxy / WebSockets',
@@ -33,8 +35,9 @@
 		turso: {
 			id: 'turso',
 			name: 'Turso & libSQL',
+			shortName: 'Turso',
 			badge: 'Distributed Edge SQLite',
-			dialect: 'LibSQL (SQLite)',
+			dialect: 'libSQL',
 			transport: 'LibSQL HTTP / WebSocket Protocol & Local File Sync',
 			coldStart: '< 5ms Worldwide',
 			edgeCompatibility: 'Native Worldwide Edge Network + Embedded Replicas',
@@ -46,8 +49,9 @@
 		d1: {
 			id: 'd1',
 			name: 'Cloudflare D1',
+			shortName: 'D1',
 			badge: 'Worker-Native Edge SQLite',
-			dialect: 'SQLite',
+			dialect: 'Edge SQLite',
 			transport: 'Native Cloudflare Worker Binding (env.DB) — Zero Sockets',
 			coldStart: '0ms (In-Isolate Binding)',
 			edgeCompatibility: 'Native Cloudflare Workers & Pages Functions',
@@ -59,6 +63,7 @@
 		postgresjs: {
 			id: 'postgresjs',
 			name: 'postgres.js',
+			shortName: 'postgres.js',
 			badge: 'Zero-Dependency High-Perf PG',
 			dialect: 'PostgreSQL',
 			transport: 'Fast Direct TCP Stream with Tagged Template Literals',
@@ -72,6 +77,7 @@
 		sqlite: {
 			id: 'sqlite',
 			name: 'SQLite & better-sqlite3',
+			shortName: 'SQLite',
 			badge: 'Single-File In-Process',
 			dialect: 'SQLite',
 			transport: 'In-Process Direct Memory / POSIX File I/O',
@@ -85,6 +91,7 @@
 		postgres: {
 			id: 'postgres',
 			name: 'PostgreSQL (pg Pool)',
+			shortName: 'PostgreSQL',
 			badge: 'Enterprise Relational DBMS',
 			dialect: 'PostgreSQL',
 			transport: 'Stateful TCP Sockets with Connection Pool',
@@ -135,18 +142,18 @@
 <LabCard title="Database Architecture Matrix" badge="Engine Evaluator">
 	<div class="space-y-4 font-mono text-sm sm:text-base">
 		<!-- Engine Selector Tabs -->
-		<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+		<div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
 			{#each Object.keys(ENGINE_PROFILES) as DbEngine[] as engineKey (engineKey)}
 				{@const p = ENGINE_PROFILES[engineKey]}
 				<button
 					onclick={() => (activeEngine = engineKey)}
-					class="rounded-xl border p-2.5 text-center text-sm font-bold transition-all {activeEngine ===
+					class="min-w-0 rounded-xl border p-2.5 text-center text-sm font-bold transition-all {activeEngine ===
 					engineKey
 						? 'border-indigo-500 bg-indigo-50 text-indigo-950 shadow-xs dark:border-indigo-500 dark:bg-indigo-950/60 dark:text-indigo-200'
 						: 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:bg-slate-800'}"
 				>
-					<div class="truncate">{p.name.split(' ')[0]}</div>
-					<div class="mt-0.5 text-sm font-normal text-slate-500 dark:text-slate-400">
+					<div class="truncate">{p.shortName}</div>
+					<div class="mt-0.5 truncate text-xs font-normal text-slate-500 dark:text-slate-400">
 						{p.dialect}
 					</div>
 				</button>

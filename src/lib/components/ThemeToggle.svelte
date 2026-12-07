@@ -15,11 +15,10 @@
 
 <Popover bind:open>
 	{#snippet trigger()}
-		<button
-			type="button"
-			aria-label="Theme & Customization settings"
+		<span
 			class="relative flex h-9 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:bg-slate-800"
 		>
+			<span class="sr-only">Theme &amp; Customization settings</span>
 			{#if theme.resolvedTheme === 'dark'}
 				<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 					<path
@@ -41,7 +40,7 @@
 				class="h-2.5 w-2.5 rounded-full ring-2 ring-white transition-transform dark:ring-slate-900"
 				style="background-color: {ACCENT_PALETTES[theme.accent]?.color ?? '#ff3e00'}"
 			></span>
-		</button>
+		</span>
 	{/snippet}
 
 	<div class="w-72 space-y-4 text-xs">

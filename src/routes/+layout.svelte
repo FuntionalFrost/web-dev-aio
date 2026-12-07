@@ -74,7 +74,7 @@
 	>
 		<!-- Desktop Fixed Sticky Sidebar -->
 		<aside
-			class="sticky top-0 hidden h-screen w-88 shrink-0 flex-col border-r border-slate-200 bg-white/80 backdrop-blur-xl md:flex dark:border-slate-800/80 dark:bg-slate-900/40"
+			class="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-slate-200 bg-white/80 backdrop-blur-xl md:flex md:w-72 lg:w-80 xl:w-88 dark:border-slate-800/80 dark:bg-slate-900/40"
 		>
 			<div class="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5">
 				<a href="/" class="flex shrink-0 items-center gap-3">
@@ -276,30 +276,32 @@
 		<!-- Main Content Area -->
 		<div class="flex min-w-0 flex-1 flex-col overflow-x-hidden">
 			<header
-				class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/80 px-4 backdrop-blur-md sm:px-6 dark:border-slate-800/80 dark:bg-slate-950/80"
+				class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/80 px-4 backdrop-blur-md sm:px-6 dark:border-slate-800/80 dark:bg-slate-950/80"
 			>
-				<div class="flex items-center gap-3">
+				<div class="flex min-w-0 flex-1 items-center gap-3">
 					<button
 						onclick={() => (mobileDrawerOpen = !mobileDrawerOpen)}
-						class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-base text-slate-700 md:hidden dark:border-slate-800 dark:text-slate-300"
+						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-base text-slate-700 md:hidden dark:border-slate-800 dark:text-slate-300"
 						aria-label="Toggle navigation drawer"
 					>
 						☰
 					</button>
 
-					<div class="hidden sm:block">
+					<div
+						class="hidden min-w-0 flex-1 overflow-hidden sm:block [&_li:last-child]:min-w-0 [&_li:last-child]:truncate [&_ol]:flex-nowrap"
+					>
 						<Breadcrumb items={breadcrumbItems} class="font-mono text-sm" />
 					</div>
 				</div>
 
-				<div class="flex items-center gap-2 sm:gap-3">
+				<div class="flex shrink-0 items-center gap-2 sm:gap-3">
 					<CommandPalette />
 					<ThemeToggle />
 					<a
 						href="https://github.com/FuntionalFrost/web-dev-aio"
 						target="_blank"
 						rel="noreferrer"
-						class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+						class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
 						aria-label="GitHub repository"
 						title="GitHub repository"
 					>

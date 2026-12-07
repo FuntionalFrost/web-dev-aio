@@ -50,7 +50,7 @@
 
 <div class="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-2">
 	<!-- Left Column: Guide & CodeBlock -->
-	<div class="prose flex max-w-none flex-col justify-start prose-slate dark:prose-invert">
+	<div class="prose flex max-w-none min-w-0 flex-col justify-start prose-slate dark:prose-invert">
 		<div class="not-prose mb-3 flex flex-wrap items-center gap-2.5">
 			<span
 				class="inline-block rounded-lg bg-primary-50 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-primary-600 uppercase transition-colors dark:bg-primary-950/60 dark:text-primary-400"
@@ -92,7 +92,7 @@
 	</div>
 
 	<!-- Right Column: Interactive Simulators -->
-	<div class="flex flex-col gap-6">
+	<div class="flex min-w-0 flex-col gap-6">
 		{#if interactiveSnippet}
 			{@render interactiveSnippet()}
 		{/if}

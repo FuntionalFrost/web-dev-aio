@@ -69,9 +69,9 @@
 	);
 
 	const passkeySteps: StepItem[] = [
-		{ id: 'challenge', title: '1. Challenge', description: 'Server Nonce' },
-		{ id: 'credential', title: '2. Biometric Sign', description: 'Hardware Enclave' },
-		{ id: 'verified', title: '3. Verified', description: 'Attestation Verified' }
+		{ id: 'challenge', title: 'Challenge', description: 'Server Nonce' },
+		{ id: 'credential', title: 'Biometric Sign', description: 'Enclave' },
+		{ id: 'verified', title: 'Verified', description: 'Attested' }
 	];
 
 	// 3. GitHub Apps vs OAuth vs Passkey vs JWT Strategy Matrix
@@ -82,6 +82,7 @@
 		AuthModelKey,
 		{
 			name: string;
+			shortName: string;
 			type: string;
 			securityScore: string;
 			liability: string;
@@ -91,6 +92,7 @@
 	> = {
 		github_app: {
 			name: 'GitHub App (Modern Standard)',
+			shortName: 'GitHub App',
 			type: 'Fine-Grained Installation Token (JWT)',
 			securityScore: '99% (Strict Least Privilege)',
 			liability: 'Zero password storage; per-repository access tokens',
@@ -103,6 +105,7 @@
 		},
 		github_oauth: {
 			name: 'GitHub OAuth App (Legacy)',
+			shortName: 'OAuth App',
 			type: 'OAuth 2.0 PKCE User Token',
 			securityScore: '85% (Coarse Scopes)',
 			liability: 'Zero password storage; token persists until revoked',
@@ -115,6 +118,7 @@
 		},
 		passkey: {
 			name: 'WebAuthn Hardware Passkeys',
+			shortName: 'Passkeys',
 			type: 'Asymmetric Public-Key Cryptography',
 			securityScore: '100% (Phishing Immune)',
 			liability: 'Zero secret liability (only public key stored in DB)',
@@ -127,6 +131,7 @@
 		},
 		jwt: {
 			name: 'Stateless JWT (EdDSA / jose)',
+			shortName: 'JWT (jose)',
 			type: 'Signed JSON Web Token (Bearer / Header)',
 			securityScore: '92% (Short-Lived + Asymmetric)',
 			liability: 'Cannot be revoked before exp without a Redis denylist',
@@ -139,6 +144,7 @@
 		},
 		password: {
 			name: 'Email + Password (Argon2id)',
+			shortName: 'Password',
 			type: 'Cryptographic Salted Hash',
 			securityScore: '60% (Vulnerable to Phishing/Reuse)',
 			liability: 'High liability; database stores sensitive password hashes',
@@ -253,7 +259,12 @@
 		<div
 			class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/40"
 		>
-			<Stepper steps={passkeySteps} currentStep={currentStepIndex} clickable={false} />
+			<Stepper
+				steps={passkeySteps}
+				currentStep={currentStepIndex}
+				orientation="vertical"
+				clickable={false}
+			/>
 		</div>
 
 		{#if passkeyStep === 'verified' && simulatedCredential}
@@ -278,16 +289,16 @@
 <!-- Simulator 3: GitHub Apps vs OAuth Apps vs Auth Models -->
 <LabCard title="Authentication Architecture & GitHub Integration" badge="Identity Strategy">
 	<div class="space-y-4 font-mono text-sm">
-		<div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+		<div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
 			{#each ['github_app', 'github_oauth', 'passkey', 'jwt', 'password'] as const as ak (ak)}
 				<button
 					onclick={() => (selectedAuthModel = ak)}
-					class="rounded-xl border p-2.5 text-center text-sm font-bold transition {selectedAuthModel ===
+					class="min-w-0 truncate rounded-xl border px-3 py-2.5 text-center text-sm font-bold transition {selectedAuthModel ===
 					ak
 						? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
 						: 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'}"
 				>
-					{authModelSpecs[ak].name.split(' ')[0]}
+					{authModelSpecs[ak].shortName}
 				</button>
 			{/each}
 		</div>

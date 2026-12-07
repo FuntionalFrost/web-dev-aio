@@ -17,19 +17,19 @@
 	<div
 		class="sticky bottom-0 z-20 col-span-full -mx-6 mt-12 -mb-6 border-t border-slate-200/80 bg-white/80 p-4 backdrop-blur-md sm:-mx-10 sm:-mb-10 sm:px-10 dark:border-slate-800/80 dark:bg-slate-950/80"
 	>
-		<div class="flex items-center justify-between gap-4 font-mono text-sm">
+		<div class="flex min-w-0 items-center justify-between gap-3 font-mono text-sm">
 			<!-- Previous Lab Link -->
 			{#if prevModule}
 				<a
 					href={prevModule.href}
-					class="flex yaxa-press items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-semibold text-slate-800 shadow-xs transition hover:border-primary-500 hover:text-primary-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-primary-400 dark:hover:text-primary-300"
+					class="flex max-w-[48%] min-w-0 yaxa-press items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-semibold text-slate-800 shadow-xs transition hover:border-primary-500 hover:text-primary-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-primary-400 dark:hover:text-primary-300"
 				>
-					<span class="text-base">←</span>
-					<div class="text-left">
+					<span class="shrink-0 text-base">←</span>
+					<div class="min-w-0 text-left">
 						<span class="hidden text-sm text-slate-500 uppercase sm:block dark:text-slate-400"
 							>Previous Module</span
 						>
-						<span class="block max-w-40 truncate font-bold sm:max-w-64">{prevModule.title}</span>
+						<span class="block truncate font-bold">{prevModule.title}</span>
 					</div>
 				</a>
 			{:else}
@@ -40,13 +40,13 @@
 			{#if nextModule}
 				<a
 					href={nextModule.href}
-					class="flex yaxa-press items-center gap-2.5 rounded-xl bg-primary-600 px-5 py-2.5 font-semibold text-white shadow-sm shadow-primary-500/20 transition hover:bg-primary-500"
+					class="flex max-w-[48%] min-w-0 yaxa-press items-center gap-2.5 rounded-xl bg-primary-600 px-5 py-2.5 font-semibold text-white shadow-sm shadow-primary-500/20 transition hover:bg-primary-500"
 				>
-					<div class="text-right">
+					<div class="min-w-0 text-right">
 						<span class="hidden text-sm text-primary-200 uppercase sm:block">Next Module</span>
-						<span class="block max-w-40 truncate font-bold sm:max-w-64">{nextModule.title}</span>
+						<span class="block truncate font-bold">{nextModule.title}</span>
 					</div>
-					<span class="text-base">→</span>
+					<span class="shrink-0 text-base">→</span>
 				</a>
 			{:else}
 				<a
