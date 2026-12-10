@@ -26,11 +26,13 @@ export interface CurriculumModule {
 		| 'Web Security & Transitions'
 		| 'API Architecture & RPC'
 		| 'Real-Time & Streaming'
+		| 'AI Full-Stack Engineering'
 		| 'Backend & Data'
 		| 'Auth & Security'
 		| 'Object Storage & R2'
 		| 'Cloud & Deployment'
 		| 'Testing & Quality'
+		| 'Observability & Telemetry'
 		| 'SEO & Analytics'
 		| 'Monetisation & Billing'
 		| 'Software Licences'
@@ -415,6 +417,16 @@ export const curriculum: CurriculumModule[] = [
 		description:
 			'Architect scalable media and file storage with AWS SDK v3, presigned client upload tokens, and zero-egress Cloudflare R2 buckets.'
 	},
+	{
+		id: 'apis-ai-fullstack',
+		href: '/apis/ai-fullstack',
+		track: 'APIs & Data Architecture',
+		title: '24. AI Full-Stack Engineering: Streaming LLMs, Tool Calling & Vector RAG',
+		category: 'AI Full-Stack Engineering',
+		tech: ['SSE Token Streams', 'Tool Calling', 'Structured Outputs', 'pgvector RAG', 'Zod Schema'],
+		description:
+			'Stream LLM responses over HTTP/2 SSE, enforce JSON outputs with Standard Schema, execute typed tool calls, and ground answers with pgvector semantic search.'
+	},
 
 	// ==========================================
 	// Track 6: Cloud, Operations, Monetisation & Licences
@@ -423,7 +435,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'cloud-platforms-deploy',
 		href: '/cloud/platforms-deployment',
 		track: 'Cloud, Operations & Licences',
-		title: '24. Cloud Platforms: Cloudflare Workers, Vercel & Netlify',
+		title: '25. Cloud Platforms: Cloudflare Workers, Vercel & Netlify',
 		category: 'Cloud & Deployment',
 		tech: [
 			'Cloudflare Workers / Pages',
@@ -439,7 +451,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'operations-testing',
 		href: '/operations/testing',
 		track: 'Cloud, Operations & Licences',
-		title: '25. Modern Testing Architecture: Vitest & Playwright',
+		title: '26. Modern Testing Architecture: Vitest & Playwright',
 		category: 'Testing & Quality',
 		tech: [
 			'Vitest',
@@ -455,7 +467,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'operations-seo-analytics',
 		href: '/operations/seo-analytics',
 		track: 'Cloud, Operations & Licences',
-		title: '26. SEO, Metadata & Privacy-First Web Analytics',
+		title: '27. SEO, Metadata & Privacy-First Web Analytics',
 		category: 'SEO & Analytics',
 		tech: [
 			'HTML5 <head> Meta',
@@ -471,7 +483,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'business-monetization',
 		href: '/business/monetization',
 		track: 'Cloud, Operations & Licences',
-		title: '27. Site & Project Monetisation Models',
+		title: '28. Site & Project Monetisation Models',
 		category: 'Monetisation & Billing',
 		tech: [
 			'Polar.sh MoR',
@@ -487,7 +499,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'business-software-licenses',
 		href: '/business/software-licenses',
 		track: 'Cloud, Operations & Licences',
-		title: '28. Software Licence Types & Open Source Matrix',
+		title: '29. Software Licence Types & Open Source Matrix',
 		category: 'Software Licences',
 		tech: [
 			'MIT / Apache 2.0 / BSD',
@@ -503,7 +515,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'cloud-containers-iac',
 		href: '/cloud/containers-iac',
 		track: 'Cloud, Operations & Licences',
-		title: '29. Containers, Orchestration & IaC: Podman, Docker, OCI, ECS & Terraform',
+		title: '30. Containers, Orchestration & IaC: Podman, Docker, OCI, ECS & Terraform',
 		category: 'Containers & IaC',
 		tech: [
 			'Podman Rootless',
@@ -521,7 +533,7 @@ export const curriculum: CurriculumModule[] = [
 		href: '/operations/dev-environments',
 		track: 'Cloud, Operations & Licences',
 		title:
-			'30. Developer Workstations: Windows 11 WSL2 vs Fedora 44, VS Code vs VSCodium & Node 26',
+			'31. Developer Workstations: Windows 11 WSL2 vs Fedora 44, VS Code vs VSCodium & Node 26',
 		category: 'Developer Workstations',
 		tech: [
 			'Windows 11 WSL2',
@@ -535,6 +547,21 @@ export const curriculum: CurriculumModule[] = [
 		description:
 			'Benchmark development workstation environments across Windows 11 WSL2 and native Fedora 44 Linux, comparing VS Code, VSCodium, Node 26, and OpenRemote.'
 	},
+	{
+		id: 'operations-observability',
+		href: '/operations/observability',
+		track: 'Cloud, Operations & Licences',
+		title: '32. Observability: OpenTelemetry Tracing, Logs & Core Web Vitals',
+		category: 'Observability & Telemetry',
+		tech: [
+			'OpenTelemetry (OTel)',
+			'Distributed Traces',
+			'Structured JSON Logs',
+			'Core Web Vitals (INP/LCP)'
+		],
+		description:
+			'Instrument end-to-end OpenTelemetry traces across edge workers and databases, emit structured JSON logs, and monitor real-user Core Web Vitals.'
+	},
 
 	// ==========================================
 	// Track 7: Security, Privacy, Anonymity & EU Regulations
@@ -543,7 +570,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'security-defensive-headers',
 		href: '/security/defensive-headers',
 		track: 'Security, Privacy & EU Regulations',
-		title: '31. Modern Web Security: Strict CSP Level 3, Nonces & Isolation',
+		title: '33. Modern Web Security: Strict CSP Level 3, Nonces & Isolation',
 		category: 'Defensive Web Security',
 		tech: [
 			'Strict CSP Level 3',
@@ -560,7 +587,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'security-privacy-fingerprinting',
 		href: '/security/privacy-fingerprinting',
 		track: 'Security, Privacy & EU Regulations',
-		title: '32. Web Privacy Engineering, Tracking Defenses & Anti-Fingerprinting',
+		title: '34. Web Privacy Engineering, Tracking Defenses & Anti-Fingerprinting',
 		category: 'Privacy & Tracking Defense',
 		tech: [
 			'Global Privacy Control (GPC)',
@@ -577,7 +604,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'security-anonymity-oblivious',
 		href: '/security/anonymity-oblivious',
 		track: 'Security, Privacy & EU Regulations',
-		title: '33. Web Anonymity: Oblivious HTTP (OHTTP) & Private State Tokens',
+		title: '35. Web Anonymity: Oblivious HTTP (OHTTP) & Private State Tokens',
 		category: 'Oblivious Protocols & Anonymity',
 		tech: [
 			'Oblivious HTTP (RFC 9458)',
@@ -594,7 +621,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'security-bots-crawlers-scraping',
 		href: '/security/bots-crawlers-scraping',
 		track: 'Security, Privacy & EU Regulations',
-		title: '34. Robots, AI Web Scrapers & Bot Mitigation Architecture',
+		title: '36. Robots, AI Web Scrapers & Bot Mitigation Architecture',
 		category: 'Bot Governance & Anti-Scraping',
 		tech: [
 			'RFC 9309 Robots Protocol',
@@ -611,7 +638,7 @@ export const curriculum: CurriculumModule[] = [
 		id: 'compliance-eu-regulations',
 		href: '/compliance/eu-regulations',
 		track: 'Security, Privacy & EU Regulations',
-		title: '35. EU Data Regulations: GDPR, ePrivacy, DMA/DSA & EU AI Act',
+		title: '37. EU Data Regulations: GDPR, ePrivacy, DMA/DSA & EU AI Act',
 		category: 'EU Compliance & Governance',
 		tech: [
 			'GDPR DSAR Automation',

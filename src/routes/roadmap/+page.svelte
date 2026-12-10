@@ -99,7 +99,41 @@
 		</Card>
 	</header>
 
-	<div class="flex flex-1 items-center justify-center overflow-auto p-8">
+	<!-- Mobile / Tablet Vertical Skill List -->
+	<div class="space-y-3 p-6 lg:hidden">
+		{#each treeData as node (node.id)}
+			{@const isCompleted = progress.completedNodes.includes(node.id)}
+			{@const isUnlocked =
+				node.prerequisites.length === 0 ||
+				node.prerequisites.every((id) => progress.completedNodes.includes(id))}
+			<button
+				type="button"
+				onclick={() => handleOpenDetails(node)}
+				class="flex w-full items-center justify-between gap-3 rounded-xl border p-4 text-left transition {isCompleted
+					? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300'
+					: isUnlocked
+						? 'border-primary-500 bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100'
+						: 'border-slate-200 bg-slate-100/70 text-slate-400 opacity-75 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-500'}"
+			>
+				<div class="min-w-0 space-y-1">
+					<div class="text-sm font-bold">{node.title}</div>
+					<div class="text-xs opacity-80">{node.duration}</div>
+				</div>
+				<span class="shrink-0 font-mono text-xs font-bold">
+					{#if isCompleted}
+						✓
+					{:else if !isUnlocked}
+						🔒
+					{:else}
+						○
+					{/if}
+				</span>
+			</button>
+		{/each}
+	</div>
+
+	<!-- Desktop Interactive SVG Skill Tree -->
+	<div class="hidden flex-1 items-center justify-center overflow-auto p-8 lg:flex">
 		<div class="relative" style="width: {canvasWidth}px; height: {canvasHeight}px;">
 			<svg class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
 				{#each lines as line (line.key)}

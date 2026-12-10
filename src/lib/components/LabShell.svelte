@@ -49,7 +49,7 @@
 </script>
 
 <div class="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-2">
-	<!-- Left Column: Guide & CodeBlock -->
+	<!-- Left Column: Header & CodeBlock -->
 	<div class="prose flex max-w-none min-w-0 flex-col justify-start prose-slate dark:prose-invert">
 		<div class="not-prose mb-3 flex flex-wrap items-center gap-2.5">
 			<span
@@ -74,21 +74,6 @@
 				<CodeBlock {rawCode} {code} {language} {filename} />
 			</div>
 		{/if}
-
-		{#if guideHtml}
-			<div
-				class="space-y-4 text-base leading-relaxed sm:text-lg [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:dark:text-white [&_li]:mt-2 [&_ul]:list-disc [&_ul]:pl-5"
-			>
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html guideHtml}
-			</div>
-		{:else if guide}
-			<div
-				class="space-y-4 text-base leading-relaxed sm:text-lg [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:dark:text-white [&_li]:mt-2 [&_ul]:list-disc [&_ul]:pl-5"
-			>
-				{@render guide()}
-			</div>
-		{/if}
 	</div>
 
 	<!-- Right Column: Interactive Simulators -->
@@ -97,6 +82,20 @@
 			{@render interactiveSnippet()}
 		{/if}
 	</div>
+
+	<!-- Full-Width Architectural Guide (prevents wide tables from squeezing) -->
+	{#if guideHtml || guide}
+		<div
+			class="col-span-full prose max-w-none space-y-4 rounded-2xl border border-slate-200/80 bg-white/60 p-6 text-base leading-relaxed prose-slate sm:p-8 sm:text-lg dark:border-slate-800/80 dark:bg-slate-900/30 dark:prose-invert [&_h3]:mt-0 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-slate-900 [&_h3]:dark:text-white [&_li]:mt-2 [&_ul]:list-disc [&_ul]:pl-5"
+		>
+			{#if guideHtml}
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+				{@html guideHtml}
+			{:else if guide}
+				{@render guide()}
+			{/if}
+		</div>
+	{/if}
 
 	<LabPagination />
 </div>

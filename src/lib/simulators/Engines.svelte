@@ -70,7 +70,7 @@
 	const terminalProfiles: Record<RuntimeKey, TerminalLine[]> = {
 		bun: [
 			{ prompt: '~/app $', command: 'bun test --coverage' },
-			{ output: '✓ 35 test suites passed in 12.4ms (100% statement coverage)' },
+			{ output: '✓ 37 test suites passed in 12.4ms (100% statement coverage)' },
 			{ prompt: '~/app $', command: 'bun add yaxa-svelte@latest' },
 			{ output: '+ yaxa-svelte@2.16.0 [saved 4 pkgs in 21ms]' }
 		],
@@ -78,7 +78,7 @@
 			{ prompt: '~/app $', command: 'deno task check' },
 			{ output: 'Task check: deno check src/main.ts (OK)' },
 			{ prompt: '~/app $', command: 'deno test --allow-net --allow-read' },
-			{ output: '35 passed | 0 failed (78ms)' }
+			{ output: '37 passed | 0 failed (78ms)' }
 		],
 		node: [
 			{ prompt: '~/app $', command: 'node app.ts' },

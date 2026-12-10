@@ -528,6 +528,32 @@ export const app = new Hono()
 export type AppType = typeof app;`
 	},
 
+	'apis/ai-fullstack': {
+		lang: 'typescript',
+		code: `import { z } from 'zod';
+
+// 1. Schema-Validated Structured Output / Tool Contract
+export const SearchToolSchema = z.object({
+  query: z.string().min(2),
+  topK: z.number().int().min(1).max(10).default(3)
+});
+
+// 2. pgvector Cosine Similarity Retrieval + SSE Token Stream
+export async function streamRagAnswer(prompt: string, signal: AbortSignal): Promise<Response> {
+  const stream = new ReadableStream({
+    async start(controller) {
+      const encoder = new TextEncoder();
+      for (const token of ['Grounded ', 'RAG ', 'response ', 'streamed.']) {
+        if (signal.aborted) break;
+        controller.enqueue(encoder.encode(\`data: \${JSON.stringify({ token })}\\n\\n\`));
+      }
+      controller.close();
+    }
+  });
+  return new Response(stream, { headers: { 'Content-Type': 'text/event-stream' } });
+}`
+	},
+
 	'apis/realtime-webhooks': {
 		lang: 'typescript',
 		code: `import { timingSafeEqual, createHmac } from 'node:crypto';
@@ -808,6 +834,29 @@ export default defineConfig({
 //     expect(Math.sumPrecise([0.1, 0.2, 0.3, -0.6])).toBe(0.0);
 //   });
 // });`
+	},
+
+	'operations/observability': {
+		lang: 'typescript',
+		code: `import { trace, SpanStatusCode } from '@opentelemetry/api';
+
+const tracer = trace.getTracer('web-engine-api');
+
+export async function tracedHandler<T>(name: string, fn: () => Promise<T>): Promise<T> {
+  return await tracer.startActiveSpan(name, async (span) => {
+    try {
+      const result = await fn();
+      span.setStatus({ code: SpanStatusCode.OK });
+      return result;
+    } catch (err) {
+      span.recordException(err as Error);
+      span.setStatus({ code: SpanStatusCode.ERROR });
+      throw err;
+    } finally {
+      span.end();
+    }
+  });
+}`
 	},
 
 	'operations/seo-analytics': {

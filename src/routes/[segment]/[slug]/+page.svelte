@@ -1,6 +1,5 @@
 <script lang="ts">
 	import LabShell from '#lib/components/LabShell.svelte';
-	import { simulators } from '#lib/simulators/index.js';
 	import type { PageData } from './$types';
 
 	const EXT_MAP: Record<string, string> = {
@@ -19,7 +18,7 @@
 	let { data }: { data: PageData } = $props();
 
 	let mod = $derived(data.mod);
-	let Simulator = $derived(simulators[data.slug]);
+	let Simulator = $derived(data.Simulator);
 	let snippet = $derived(data.snippet);
 	let ext = $derived(EXT_MAP[snippet?.lang ?? 'typescript'] ?? 'ts');
 	let filename = $derived(`${data.slug}.${ext}`);

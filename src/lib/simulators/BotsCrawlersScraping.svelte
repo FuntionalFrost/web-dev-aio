@@ -66,7 +66,7 @@
 		{
 			id: 'msg-2',
 			role: 'assistant',
-			content: `I retrieved the site specification from \`/llms.txt\` and validated crawler directives:\n\n- **Site:** Web Engine 2026\n- **Permission:** Allowed (RFC 9309)\n- **Available Tracks:** 7 Tracks covering 35 engineering modules\n- **Core Stack:** Svelte 5 (Runes), yaxa-svelte v2.16.0, Tailwind CSS v4`,
+			content: `I retrieved the site specification from \`/llms.txt\` and validated crawler directives:\n\n- **Site:** Web Engine 2026\n- **Permission:** Allowed (RFC 9309)\n- **Available Tracks:** 7 Tracks covering 37 engineering modules\n- **Core Stack:** Svelte 5 (Runes), yaxa-svelte v2.16.0, Tailwind CSS v4`,
 			thought: {
 				duration: 0.9,
 				text: 'Parsing HTTP headers, validating robots.txt directives, checking TDM opt-out flag...',
@@ -81,7 +81,7 @@
 					name: 'fetch_llms_txt',
 					status: 'success',
 					args: { endpoint: '/llms.txt', format: 'markdown' },
-					result: { status: 200, tracksFound: 7, modulesCount: 35 }
+					result: { status: 200, tracksFound: 7, modulesCount: 37 }
 				}
 			]
 		}

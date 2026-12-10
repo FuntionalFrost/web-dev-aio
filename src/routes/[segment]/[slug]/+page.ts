@@ -1,6 +1,7 @@
 import { curriculum } from '#lib/data/curriculum.js';
 import { guides } from '#lib/data/guides.js';
 import { snippets } from '#lib/data/snippets.js';
+import { simulatorLoaders } from '#lib/simulators/index.js';
 import { siteConfig } from '#lib/config/site.js';
 import { definePageSeo } from 'yaxa-svelte/seo';
 import { error } from '@sveltejs/kit';
@@ -18,7 +19,7 @@ export const entries: EntryGenerator = () => {
 	});
 };
 
-export const load: PageLoad = ({ params }) => {
+export const load: PageLoad = async ({ params }) => {
 	const { segment, slug } = params;
 	const routeKey = `${segment}/${slug}`;
 	const mod = curriculum.find((m) => m.href === `/${routeKey}`);
@@ -32,6 +33,8 @@ export const load: PageLoad = ({ params }) => {
 	}
 
 	const snippet = snippets[routeKey];
+	const loader = simulatorLoaders[slug];
+	const Simulator = loader ? (await loader()).default : undefined;
 
 	return {
 		segment,
@@ -39,6 +42,7 @@ export const load: PageLoad = ({ params }) => {
 		mod,
 		guideHtml,
 		snippet,
+		Simulator,
 		seo: definePageSeo({
 			title: mod.title,
 			description: mod.description,
