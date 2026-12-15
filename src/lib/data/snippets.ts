@@ -551,6 +551,11 @@ export async function streamRagAnswer(prompt: string, signal: AbortSignal): Prom
     }
   });
   return new Response(stream, { headers: { 'Content-Type': 'text/event-stream' } });
+}
+
+// 3. Conversation Checkpoints & Undo Snapshots
+export function createCheckpoint<T>(state: T): T {
+  return structuredClone(state);
 }`
 	},
 
@@ -811,6 +816,10 @@ export const platformProfiles: DeploymentTarget[] = [
    FROM node:26-alpine AS runner
    COPY --from=builder /app/build ./build
    CMD ["node", "build/index.js"]
+
+4. VPS (Caddyfile + systemd) & Single-File Binary:
+   # bun build --compile --minify ./build/index.js --outfile web-app
+   # deno compile --allow-net --allow-env --output web-app ./build/index.js
 */`
 	},
 

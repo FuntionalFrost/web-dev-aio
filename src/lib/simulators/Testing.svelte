@@ -13,7 +13,7 @@
 			'✓ [Vitest] Unit: verifyWebhookSignature() timing attack resilience (3.4ms)',
 			'✓ [Svelte Testing] Component: <ThemeToggle /> accessibility and keyboard interaction (12.1ms)',
 			'✓ [Svelte Testing] Component: <CommandPalette /> ⌘K modal focus trap (18.6ms)',
-			'✓ [Playwright] E2E: Full-stack navigation across 35 curriculum tracks (210ms)',
+			'✓ [Playwright] E2E: Full-stack navigation across 37 curriculum labs (210ms)',
 			'✓ [Playwright] E2E: Dark/Light mode local storage persistence (140ms)'
 		];
 

@@ -47,7 +47,7 @@ The 37 interactive engineering modules are structured across 7 core tracks:
 
 - **Interactive Architecture Simulators:** Client-side visualisers for sliding-window rate limiters, biometric passkey registrations, HMAC signers, software licence matrix selectors, query compilers, and oblivious HTTP flows—running entirely in-browser.
 - **Zero-WASM Pure TypeScript Syntax Highlighting:** Multi-line stateful code tokenizer with first-class Svelte 5 rune support, light/dark adaptive modes, and instant Theme Studio accent palette sync.
-- **Accessible Typography & Layouts:** Enforces minimum text size of `text-base` (or at least `text-sm`, completely avoiding `text-xs`) with responsive design for desktop and mobile.
+- **Accessible Typography & Layouts:** Readable `text-base` / `text-sm` body copy and controls across desktop and mobile, with compact `text-xs` reserved for badges and metadata.
 - **Full-Spectrum Search & Keyboard Navigation:** Global command palette (`⌘K`) for rapid navigation across all 37 modules, curriculum tracks, and architectural topics.
 - **Edge Deployment Ready:** Pre-configured security headers (HSTS, CSP, nosniff, DENY) and immutable cache policies for Cloudflare Pages (`_headers`).
 

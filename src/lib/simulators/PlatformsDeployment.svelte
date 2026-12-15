@@ -1,13 +1,14 @@
 <script lang="ts">
 	import LabCard from '#lib/components/LabCard.svelte';
 
-	type PlatformKey = 'cloudflare' | 'vercel' | 'netlify';
+	type PlatformKey = 'cloudflare' | 'vercel' | 'netlify' | 'vps' | 'binary';
 	let selectedPlatform = $state<PlatformKey>('cloudflare');
 
 	const platforms: Record<
 		PlatformKey,
 		{
 			name: string;
+			shortName: string;
 			runtime: string;
 			coldStart: string;
 			egressCost: string;
@@ -20,6 +21,7 @@
 	> = {
 		cloudflare: {
 			name: 'Cloudflare Workers / Pages',
+			shortName: 'Cloudflare',
 			runtime: 'V8 Edge Isolates (workerd)',
 			coldStart: '0 - 5ms (Instant)',
 			egressCost: 'Free ($0 / GB worldwide)',
@@ -42,6 +44,7 @@
 		},
 		vercel: {
 			name: 'Vercel Serverless & Edge',
+			shortName: 'Vercel',
 			runtime: 'AWS Lambda Node.js containers + Edge Functions',
 			coldStart: '120 - 450ms (Serverless)',
 			egressCost: 'Tiered bandwidth pricing',
@@ -66,6 +69,7 @@
 		},
 		netlify: {
 			name: 'Netlify Edge & Core',
+			shortName: 'Netlify',
 			runtime: 'Deno Edge + Node Serverless',
 			coldStart: '20 - 100ms',
 			egressCost: 'Standard CDN bandwidth tiers',
@@ -85,22 +89,71 @@
 				'Branch deploys and split testing out of the box',
 				'Form capture and identity services'
 			]
+		},
+		vps: {
+			name: 'Dedicated VPS (Caddy + systemd)',
+			shortName: 'VPS',
+			runtime: 'Long-lived Node 26 / Bun + Reverse Proxy',
+			coldStart: '0ms (Always Warm)',
+			egressCost: 'Flat TB/month included ($5–$12/mo)',
+			deploySvelteKit: '@sveltejs/adapter-node',
+			deployNuxt: 'nitro.config.ts preset: "node-server"',
+			configFile: 'Caddyfile + systemd',
+			configSnippet: `# /etc/caddy/Caddyfile (Auto HTTPS + HTTP/3)
+app.example.com {
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:3000
+}
+
+# /etc/systemd/system/web-app.service
+[Service]
+ExecStart=/usr/bin/node /srv/app/build/index.js
+Restart=always
+Environment=PORT=3000 ORIGIN=https://app.example.com`,
+			pros: [
+				'Predictable flat-rate billing with zero serverless timeout or cold starts',
+				'Ideal for stateful WebSockets, long-running jobs, and local SQLite + Litestream',
+				'Full control over OS, firewall, and reverse proxy (Caddy/Nginx)'
+			]
+		},
+		binary: {
+			name: 'Single-File / Binary Executable',
+			shortName: 'Single Binary',
+			runtime: 'Self-contained ELF / PE / Mach-O executable',
+			coldStart: '< 10ms (Zero node_modules)',
+			egressCost: 'Host-dependent (VPS, Bare Metal, IoT)',
+			deploySvelteKit: 'adapter-node + Bun/Deno/SEA bundle',
+			deployNuxt: 'nitro build + compiled entrypoint',
+			configFile: 'Compile Commands',
+			configSnippet: `# 1. Bun Single-File Executable
+bun build --compile --minify ./build/index.js --outfile web-app
+
+# 2. Deno Standalone Binary
+deno compile --allow-net --allow-env --output web-app ./build/index.js
+
+# 3. Node.js 26 SEA (Single Executable Application)
+node --experimental-sea-config sea-config.json`,
+			pros: [
+				'Ships entire runtime + app + assets in one portable executable',
+				'Zero runtime dependencies (no Node/pnpm install on target server)',
+				'Ideal for air-gapped environments, CLI appliances, and minimal scratch containers'
+			]
 		}
 	};
 </script>
 
-<LabCard title="Cloud Platform Deployment Matrix" badge="Platform Profiles">
+<LabCard title="Cloud, VPS & Binary Deployment Matrix" badge="Deploy Topologies">
 	<div class="space-y-4 font-mono text-sm">
-		<div class="grid grid-cols-3 gap-2">
-			{#each ['cloudflare', 'vercel', 'netlify'] as const as pk (pk)}
+		<div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+			{#each ['cloudflare', 'vercel', 'netlify', 'vps', 'binary'] as const as pk (pk)}
 				<button
 					onclick={() => (selectedPlatform = pk)}
-					class="rounded-xl border p-2.5 text-center text-sm font-bold transition {selectedPlatform ===
+					class="min-w-0 truncate rounded-xl border p-2.5 text-center text-sm font-bold transition {selectedPlatform ===
 					pk
 						? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
 						: 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'}"
 				>
-					{platforms[pk].name.split(' ')[0]}
+					{platforms[pk].shortName}
 				</button>
 			{/each}
 		</div>
@@ -141,15 +194,15 @@
 			</div>
 
 			<div class="space-y-1.5 text-sm">
-				<div class="flex items-center justify-between">
-					<span class="font-bold text-slate-500">SvelteKit Config:</span>
-					<span class="font-bold text-indigo-600 dark:text-indigo-400"
+				<div class="flex items-center justify-between gap-2">
+					<span class="shrink-0 font-bold text-slate-500">SvelteKit Config:</span>
+					<span class="truncate font-bold text-indigo-600 dark:text-indigo-400"
 						>{platforms[selectedPlatform].deploySvelteKit}</span
 					>
 				</div>
-				<div class="flex items-center justify-between">
-					<span class="font-bold text-slate-500">Nuxt Nitro Preset:</span>
-					<span class="font-bold text-emerald-600 dark:text-emerald-400"
+				<div class="flex items-center justify-between gap-2">
+					<span class="shrink-0 font-bold text-slate-500">Nuxt Nitro Preset:</span>
+					<span class="truncate font-bold text-emerald-600 dark:text-emerald-400"
 						>{platforms[selectedPlatform].deployNuxt}</span
 					>
 				</div>

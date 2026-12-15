@@ -207,10 +207,18 @@
 	>
 		{#snippet header()}
 			{#if selectedNode}
-				<div
-					class="text-xs font-bold tracking-widest text-primary-600 uppercase dark:text-primary-400"
-				>
-					Skill Module
+				<div class="space-y-1.5">
+					<div
+						class="text-xs font-bold tracking-widest text-primary-600 uppercase dark:text-primary-400"
+					>
+						Skill Module
+					</div>
+					<h3 class="text-xl font-bold text-slate-900 dark:text-white">
+						{selectedNode.title}
+					</h3>
+					<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+						{selectedNode.description}
+					</p>
 				</div>
 			{/if}
 		{/snippet}

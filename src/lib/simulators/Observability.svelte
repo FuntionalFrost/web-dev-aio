@@ -3,7 +3,10 @@
 	import { MetricCard, LineChart, type ChartDataPoint, type LineSeries } from 'yaxa-svelte';
 
 	type ScenarioKey = 'healthy' | 'db_spike' | 'cold_start';
+	type LogScope = 'system' | 'site' | 'user' | 'session';
+
 	let scenario = $state<ScenarioKey>('healthy');
+	let logScope = $state<LogScope>('system');
 
 	const scenarios: Record<
 		ScenarioKey,
@@ -16,7 +19,7 @@
 			sparkLcp: number[];
 			sparkInp: number[];
 			chartData: ChartDataPoint[];
-			traceLog: string;
+			logsByScope: Record<LogScope, string>;
 		}
 	> = {
 		healthy: {
@@ -33,8 +36,14 @@
 				{ label: '30m', p50: 17, p95: 39 },
 				{ label: '45m', p50: 18, p95: 42 }
 			],
-			traceLog:
-				'{"level":"info","trace_id":"4bf92f3577b34da6","span":"http.get /api/labs","duration_ms":18.4,"db":"d1","status":200}'
+			logsByScope: {
+				system:
+					'{"scope":"system","level":"info","trace_id":"4bf92f3577b34da6","span":"http.get /api/labs","duration_ms":18.4,"status":200}',
+				site: '{"scope":"site","site_id":"web-engine26","colo":"FRA","cache":"HIT","ttfb_ms":11.2,"status":200}',
+				user: '{"scope":"user","user_hash":"sha256:9f2a...11c","action":"lab.bookmark","email":"[REDACTED]","status":200}',
+				session:
+					'{"scope":"session","session_id":"sess_84d1a","auth_method":"passkey","rotations":1,"ttl_sec":604800}'
+			}
 		},
 		db_spike: {
 			label: 'Query Bottleneck',
@@ -50,8 +59,14 @@
 				{ label: '30m', p50: 190, p95: 680 },
 				{ label: '45m', p50: 165, p95: 610 }
 			],
-			traceLog:
-				'{"level":"warn","trace_id":"9a81e22c10f941b2","span":"db.query.select_users","duration_ms":642.1,"missing_index":true,"status":200}'
+			logsByScope: {
+				system:
+					'{"scope":"system","level":"warn","trace_id":"9a81e22c10f941b2","span":"db.query.select_users","duration_ms":642.1,"missing_index":true}',
+				site: '{"scope":"site","site_id":"web-engine26","colo":"IAD","cache":"BYPASS","p95_alert":true,"status":200}',
+				user: '{"scope":"user","user_hash":"sha256:3c11...88a","action":"export.csv","throttled":false,"duration_ms":642}',
+				session:
+					'{"scope":"session","session_id":"sess_29e0b","concurrent_queries":4,"timeout_risk":"elevated"}'
+			}
 		},
 		cold_start: {
 			label: 'Lambda Cold Start',
@@ -67,8 +82,14 @@
 				{ label: '30m', p50: 24, p95: 340 },
 				{ label: '45m', p50: 22, p95: 120 }
 			],
-			traceLog:
-				'{"level":"info","trace_id":"7c11d49a80e24fa1","span":"runtime.init","cold_start_ms":382,"region":"fra1","status":200}'
+			logsByScope: {
+				system:
+					'{"scope":"system","level":"info","trace_id":"7c11d49a80e24fa1","span":"runtime.init","cold_start_ms":382,"region":"fra1"}',
+				site: '{"scope":"site","site_id":"web-engine26","region":"fra1","instance":"cold","status":200}',
+				user: '{"scope":"user","user_hash":"sha256:71b4...20e","action":"auth.callback","ip":"[REDACTED]","latency_ms":410}',
+				session:
+					'{"scope":"session","session_id":"sess_01c9f","cookie_cache":"MISS","db_rehydrate_ms":145}'
+			}
 		}
 	};
 
@@ -78,7 +99,7 @@
 	];
 </script>
 
-<LabCard title="OpenTelemetry & Core Web Vitals Monitor" badge="OTel + CWV">
+<LabCard title="OpenTelemetry & Core Web Vitals Monitor" badge="OTel + Logging">
 	<div class="space-y-4 font-mono text-sm">
 		<div class="grid grid-cols-3 gap-2">
 			{#each ['healthy', 'db_spike', 'cold_start'] as const as sk (sk)}
@@ -96,7 +117,7 @@
 
 		<div class="grid grid-cols-2 gap-3">
 			<MetricCard
-				title="LCP (Largest Paint)"
+				title="LCP"
 				value={scenarios[scenario].lcp}
 				sparkline={scenarios[scenario].sparkLcp}
 				sparklineColor={scenario === 'healthy' ? 'success' : 'warning'}
@@ -104,7 +125,7 @@
 				class="border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
 			/>
 			<MetricCard
-				title="INP (Interaction)"
+				title="INP"
 				value={scenarios[scenario].inp}
 				sparkline={scenarios[scenario].sparkInp}
 				sparklineColor={scenario === 'healthy' ? 'primary' : 'error'}
@@ -125,12 +146,30 @@
 			<LineChart data={scenarios[scenario].chartData} series={chartSeries} height={170} />
 		</div>
 
-		<div class="space-y-1.5">
-			<span class="text-xs font-bold text-slate-500 uppercase">Structured JSON Trace Log:</span>
+		<div class="space-y-2">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<span class="text-xs font-bold text-slate-500 uppercase">
+					Structured Log Scope (PII Redacted):
+				</span>
+				<div class="flex gap-1">
+					{#each ['system', 'site', 'user', 'session'] as const as sc (sc)}
+						<button
+							type="button"
+							onclick={() => (logScope = sc)}
+							class="rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase transition {logScope ===
+							sc
+								? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+								: 'border-slate-200 bg-white text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'}"
+						>
+							{sc}
+						</button>
+					{/each}
+				</div>
+			</div>
 			<pre
 				class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs text-emerald-400">{scenarios[
 					scenario
-				].traceLog}</pre>
+				].logsByScope[logScope]}</pre>
 		</div>
 	</div>
 </LabCard>

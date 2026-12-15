@@ -423,9 +423,15 @@ export const curriculum: CurriculumModule[] = [
 		track: 'APIs & Data Architecture',
 		title: '24. AI Full-Stack Engineering: Streaming LLMs, Tool Calling & Vector RAG',
 		category: 'AI Full-Stack Engineering',
-		tech: ['SSE Token Streams', 'Tool Calling', 'Structured Outputs', 'pgvector RAG', 'Zod Schema'],
+		tech: [
+			'SSE Token Streams',
+			'Tool Calling',
+			'Structured Outputs',
+			'pgvector RAG',
+			'Interrupt & Checkpoints'
+		],
 		description:
-			'Stream LLM responses over HTTP/2 SSE, enforce JSON outputs with Standard Schema, execute typed tool calls, and ground answers with pgvector semantic search.'
+			'Stream LLM responses over HTTP/2 SSE with AbortSignal interrupts, undo/checkpoints, Standard Schema structured outputs, typed tool calls, and pgvector RAG.'
 	},
 
 	// ==========================================
@@ -435,17 +441,17 @@ export const curriculum: CurriculumModule[] = [
 		id: 'cloud-platforms-deploy',
 		href: '/cloud/platforms-deployment',
 		track: 'Cloud, Operations & Licences',
-		title: '25. Cloud Platforms: Cloudflare Workers, Vercel & Netlify',
+		title: '25. Cloud, VPS & Binary Deployments: Workers, Vercel, Netlify & Single-File',
 		category: 'Cloud & Deployment',
 		tech: [
 			'Cloudflare Workers / Pages',
 			'Vercel Serverless & Edge',
 			'Netlify Edge',
-			'V8 Isolates vs Node',
-			'Deploy Options'
+			'VPS (Caddy + systemd)',
+			'Single-File Binaries'
 		],
 		description:
-			'Evaluate deployment strategies across Cloudflare Workers, Vercel, and Netlify, comparing V8 isolate latency with containerised nodes.'
+			'Evaluate Serverless & Edge platforms (Cloudflare, Vercel, Netlify) against dedicated VPS setups and single-file compiled binaries (Bun, Deno, Node SEA).'
 	},
 	{
 		id: 'operations-testing',
@@ -556,11 +562,12 @@ export const curriculum: CurriculumModule[] = [
 		tech: [
 			'OpenTelemetry (OTel)',
 			'Distributed Traces',
-			'Structured JSON Logs',
+			'System / User / Session Logs',
+			'PII Redaction',
 			'Core Web Vitals (INP/LCP)'
 		],
 		description:
-			'Instrument end-to-end OpenTelemetry traces across edge workers and databases, emit structured JSON logs, and monitor real-user Core Web Vitals.'
+			'Instrument end-to-end OpenTelemetry traces across edge workers and databases, emit PII-redacted system/site/user/session logs, and monitor Core Web Vitals.'
 	},
 
 	// ==========================================
