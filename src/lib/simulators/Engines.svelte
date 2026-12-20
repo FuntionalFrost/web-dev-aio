@@ -59,8 +59,8 @@
 			securityModel: 'Permission flags (--permission, --allow-fs-read)',
 			highlights: [
 				'Native TypeScript execution by default (zero-flag type stripping)',
-				'Universal enterprise ecosystem compatibility',
-				'Built-in SQLite module & test runner'
+				'Zero-dependency CLI: node --check, node --watch, and node --test',
+				'Built-in SQLite module & granular permission model'
 			],
 			sparklineCold: [48, 40, 36, 32.0],
 			sparklineInstall: [4.2, 3.5, 2.9, 2.4]
@@ -81,8 +81,10 @@
 			{ output: '37 passed | 0 failed (78ms)' }
 		],
 		node: [
-			{ prompt: '~/app $', command: 'node app.ts' },
-			{ output: '[Node 26 LTS] Native TypeScript type-stripping completed in 32ms' },
+			{ prompt: '~/app $', command: 'node --check app.ts && node app.ts' },
+			{ output: '[Node 26 LTS] Syntax verified & native type-stripping completed in 32ms' },
+			{ prompt: '~/app $', command: 'node --watch server.ts' },
+			{ output: '[watch] Watching server.ts for changes...' },
 			{ prompt: '~/app $', command: 'node --test' },
 			{ output: '✔ all test suites passed (114ms)' }
 		]

@@ -110,7 +110,29 @@ const customEndpoint = defineEndpoint({
   path: '/api/v1/analytics',
   method: 'GET',
   roles: ['admin', 'member']
-});`
+});
+
+// 3. Zero-Build JSDoc-Typed JavaScript (// @ts-check)
+// @ts-check
+/** @import { RouteConfig } from './routes.js' */
+
+/**
+ * @typedef {{ id: string; role: 'admin' | 'member' }} SessionUser
+ */
+
+/**
+ * @param {SessionUser} user
+ * @returns {string}
+ */
+export function formatSessionBadge(user) {
+  return \`\${user.id} (\${user.role})\`;
+}
+
+/** @satisfies {RouteConfig} */
+export const healthRoute = {
+  path: '/api/v1/health',
+  method: 'GET'
+};`
 	},
 
 	'foundations/icons-favicons': {
@@ -180,6 +202,8 @@ jobs:
 
       - name: Lint Codebase
         run: pnpm lint
+        # Or unified Rust linter/formatter with Biome:
+        # run: pnpm exec biome ci .
 
       - name: Static Build & Prerender
         run: pnpm build`
@@ -207,8 +231,11 @@ const response = new Response(JSON.stringify({ runtime: 'Universal' }), {
 // Deno 2: Native permission sandbox
 // Deno.serve({ port: 3000 }, () => new Response("Deno 2 Zero-Config Server"));
 
-// Node.js 26: Native TypeScript execution without loaders or flags
-// node app.ts`
+// Node.js 26: Native TypeScript execution & built-in CLI tools (no loaders needed)
+// node app.ts
+// node --check app.ts     (Syntax check without executing)
+// node --watch server.ts  (Auto-restart on file changes)
+// node --test --watch     (Built-in test runner in watch mode)`
 	},
 
 	'runtimes/vite-packaging': {
@@ -842,6 +869,15 @@ export default defineConfig({
 //   it('accurately accumulates floating points', () => {
 //     expect(Math.sumPrecise([0.1, 0.2, 0.3, -0.6])).toBe(0.0);
 //   });
+// });
+
+// Zero-Dependency Node.js 26 Native CLI & Test Runner:
+// node --check src/math.ts
+// node --test --watch
+// import test from 'node:test';
+// import assert from 'node:assert/strict';
+// test('exact sum', () => {
+//   assert.equal(Math.sumPrecise([0.1, 0.2, 0.3, -0.6]), 0.0);
 // });`
 	},
 

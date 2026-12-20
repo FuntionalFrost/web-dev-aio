@@ -8,6 +8,7 @@
 		| { type: 'PASSWORD_RESET_REQUEST'; email: string };
 
 	let selectedEventType = $state<AuthEvent['type']>('LOGIN');
+	let diffMode = $state<'loose-vs-strict' | 'ts-vs-jsdoc'>('loose-vs-strict');
 	let samplePayload = $derived(
 		selectedEventType === 'LOGIN'
 			? { type: 'LOGIN', userId: 'usr_2026', timestamp: Date.now() }
@@ -59,6 +60,35 @@ function handleEvent(event: AuthEvent): string {
     }
   }
 }`;
+
+	const jsdocCode = `// ✅ Zero-Build JSDoc-Typed JS (// @ts-check + TS6 checkJs)
+// @ts-check
+
+/**
+ * @typedef {{ type: 'LOGIN'; userId: string; timestamp: number }
+ *   | { type: 'LOGOUT'; userId: string }
+ *   | { type: 'PASSWORD_RESET_REQUEST'; email: string }} AuthEvent
+ */
+
+/**
+ * @param {AuthEvent} event
+ * @returns {string}
+ */
+export function handleEvent(event) {
+  switch (event.type) {
+    case 'LOGIN': return \`User \${event.userId} at \${event.timestamp}\`;
+    case 'LOGOUT': return \`User \${event.userId} logged out\`;
+    case 'PASSWORD_RESET_REQUEST': return \`Reset sent to \${event.email}\`;
+    default: {
+      /** @type {never} */
+      const _exhaustive = event;
+      throw new Error(\`Unhandled event variant: \${_exhaustive}\`);
+    }
+  }
+}
+
+/** @satisfies {AuthEvent} */
+export const sampleLogin = { type: 'LOGIN', userId: 'usr_2026', timestamp: 1766220000 };`;
 </script>
 
 <LabCard title="Discriminated Union Exhaustiveness Visualiser" badge="Strict Narrowing">
@@ -105,15 +135,51 @@ function handleEvent(event: AuthEvent): string {
 		</div>
 
 		<!-- Side-by-Side Type Evolution via CodeDiff -->
-		<div class="pt-2">
-			<span class="mb-2 block text-sm font-bold text-slate-500 uppercase">
-				Type Evolution: Loose vs Strict Exhaustive Union:
-			</span>
+		<div class="space-y-3 pt-2">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<span class="text-sm font-bold text-slate-500 uppercase">
+					{diffMode === 'loose-vs-strict'
+						? 'Type Evolution: Loose vs Strict Exhaustive Union'
+						: 'Zero-Build Equivalence: TypeScript 6 (.ts) vs JSDoc (.js)'}
+				</span>
+				<div class="flex gap-1.5">
+					<button
+						type="button"
+						onclick={() => (diffMode = 'loose-vs-strict')}
+						class="rounded-lg border px-2.5 py-1 text-xs font-bold transition {diffMode ===
+						'loose-vs-strict'
+							? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+							: 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'}"
+					>
+						Loose vs Strict TS
+					</button>
+					<button
+						type="button"
+						onclick={() => (diffMode = 'ts-vs-jsdoc')}
+						class="rounded-lg border px-2.5 py-1 text-xs font-bold transition {diffMode ===
+						'ts-vs-jsdoc'
+							? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+							: 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400'}"
+					>
+						TS6 vs JSDoc JS
+					</button>
+				</div>
+			</div>
+
+			<div
+				class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400"
+			>
+				<strong class="text-slate-800 dark:text-slate-200">erasableSyntaxOnly:</strong> Avoid
+				<code>enum</code> and <code>namespace</code> so Node.js 26 executes <code>.ts</code> files
+				directly via native type stripping—or ship zero-build <code>.js</code> with
+				<code>// @ts-check</code>.
+			</div>
+
 			<CodeDiff
-				original={looseCode}
-				modified={strictCode}
-				filename="auth-events.ts"
-				language="typescript"
+				original={diffMode === 'loose-vs-strict' ? looseCode : strictCode}
+				modified={diffMode === 'loose-vs-strict' ? strictCode : jsdocCode}
+				filename={diffMode === 'loose-vs-strict' ? 'auth-events.ts' : 'auth-events.js'}
+				language={diffMode === 'loose-vs-strict' ? 'typescript' : 'javascript'}
 				viewMode="unified"
 				themeMode="adaptive"
 				class="overflow-hidden rounded-xl border border-slate-200 shadow-sm dark:border-slate-800"

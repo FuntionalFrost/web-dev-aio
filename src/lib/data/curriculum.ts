@@ -105,10 +105,12 @@ export const curriculum: CurriculumModule[] = [
 			'Const Type Parameters',
 			'Discriminated Unions',
 			'Exhaustiveness',
+			'JSDoc (checkJs)',
+			'Erasable Types',
 			'Strict Modules'
 		],
 		description:
-			'Enforce sound type boundaries, literal type preservation with satisfies, const type parameters, discriminated unions, and strict modular compilation.'
+			'Enforce sound type boundaries, literal preservation with satisfies, const type parameters, discriminated unions, zero-build JSDoc-typed JS (// @ts-check), and Node.js 26 native erasable types.'
 	},
 	{
 		id: 'foundation-icons-favicons',
@@ -135,12 +137,13 @@ export const curriculum: CurriculumModule[] = [
 		tech: [
 			'pnpm-workspace',
 			'catalog: Protocol',
+			'Biome',
 			'ci.yml Matrix',
 			'GitHub Actions',
 			'Strict Lockfiles'
 		],
 		description:
-			'Configure high-speed PNPM workspaces using the catalog protocol, immutable lockfile validation, and multi-OS GitHub Actions CI matrix pipelines.'
+			'Configure high-speed PNPM workspaces using the catalog protocol, immutable lockfile validation, unified Biome (biome check) or ESLint/Prettier linting, and multi-OS GitHub Actions CI matrix pipelines.'
 	},
 
 	// ==========================================
@@ -154,6 +157,7 @@ export const curriculum: CurriculumModule[] = [
 		category: 'JS Runtimes',
 		tech: [
 			'Node.js 26 LTS',
+			'node --test / --watch / --check',
 			'Bun 1.2',
 			'Deno 2.2',
 			'Granular Permissions',
@@ -461,8 +465,10 @@ export const curriculum: CurriculumModule[] = [
 		category: 'Testing & Quality',
 		tech: [
 			'Vitest',
+			'node --test / --check',
 			'DOM Testing Library',
 			'Playwright E2E',
+			'Biome CI',
 			'Mock Service Worker (MSW)',
 			'Coverage Reports'
 		],

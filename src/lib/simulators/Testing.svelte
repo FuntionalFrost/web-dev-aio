@@ -9,6 +9,8 @@
 		testLogs = [];
 
 		const tests = [
+			'✓ [node --check] Syntax: Verified 37 lab modules without execution (14ms)',
+			'✓ [node --test] Native: node:assert/strict schema & hash assertions (6.8ms)',
 			'✓ [Vitest] Unit: Math.sumPrecise() accumulator accuracy (1.2ms)',
 			'✓ [Vitest] Unit: verifyWebhookSignature() timing attack resilience (3.4ms)',
 			'✓ [Svelte Testing] Component: <ThemeToggle /> accessibility and keyboard interaction (12.1ms)',
@@ -44,7 +46,7 @@
 			<div
 				class="flex items-center justify-between border-b border-slate-800 pb-2 text-sm text-slate-500 dark:text-slate-400"
 			>
-				<span>Test Suite: 6 Specs (Unit, Component, E2E)</span>
+				<span>Test Suite: 8 Specs (Node CLI, Unit, Component, E2E)</span>
 				<span
 					class={testSuiteState === 'passed'
 						? 'font-bold text-emerald-400'
