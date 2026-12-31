@@ -26,9 +26,9 @@
 				>
 					<span class="shrink-0 text-base">←</span>
 					<div class="min-w-0 text-left">
-						<span class="hidden text-sm text-slate-500 uppercase sm:block dark:text-slate-400"
-							>Previous Module</span
-						>
+						<span class="hidden text-sm text-slate-500 uppercase sm:block dark:text-slate-400">
+							Previous Module
+						</span>
 						<span class="block truncate font-bold">{prevModule.title}</span>
 					</div>
 				</a>

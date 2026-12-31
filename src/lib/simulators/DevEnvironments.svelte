@@ -143,9 +143,9 @@
 				<div
 					class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 dark:border-indigo-900/60 dark:bg-indigo-950/30"
 				>
-					<span class="font-bold text-indigo-700 uppercase dark:text-indigo-300"
-						>Engineering Verdict:</span
-					>
+					<span class="font-bold text-indigo-700 uppercase dark:text-indigo-300">
+						Engineering Verdict:
+					</span>
 					<p class="mt-0.5 text-sm text-slate-800 dark:text-slate-200">
 						{osProfiles[selectedOs].summary}
 					</p>

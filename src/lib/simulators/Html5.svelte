@@ -57,8 +57,10 @@
 			<h3 class="text-xl font-bold text-slate-900 dark:text-white">Native Browser Modal</h3>
 			<p class="text-base text-slate-600 dark:text-slate-300">
 				Focus is contained within this dialog. Pressing <kbd
-					class="rounded border px-1 font-mono text-sm">Esc</kbd
-				> or submitting this form dismisses it.
+					class="rounded border px-1 font-mono text-sm"
+				>
+					Esc
+				</kbd> or submitting this form dismisses it.
 			</p>
 			<div class="flex justify-end gap-3 pt-2">
 				<button
@@ -98,9 +100,9 @@
 			<div
 				class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5 dark:border-indigo-900 dark:bg-indigo-950/30"
 			>
-				<span class="text-sm font-bold text-indigo-700 dark:text-indigo-300"
-					>Extracted :userId parameter:</span
-				>
+				<span class="text-sm font-bold text-indigo-700 dark:text-indigo-300">
+					Extracted :userId parameter:
+				</span>
 				<p class="mt-1 text-base font-bold text-slate-900 dark:text-white">
 					{parsedPatternGroup}
 				</p>

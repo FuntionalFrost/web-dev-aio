@@ -43,9 +43,9 @@
 				1200 x 630 Open Graph Banner
 			</div>
 			<div class="space-y-1 p-4">
-				<span class="font-mono text-sm text-slate-500 uppercase dark:text-slate-400"
-					>{pagePath}</span
-				>
+				<span class="font-mono text-sm text-slate-500 uppercase dark:text-slate-400">
+					{pagePath}
+				</span>
 				<h4 class="font-sans text-base font-bold text-slate-900 dark:text-white">
 					{pageTitle}
 				</h4>

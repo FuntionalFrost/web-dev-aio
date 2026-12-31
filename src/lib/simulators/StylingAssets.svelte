@@ -77,21 +77,21 @@
 		>
 			<div class="flex items-center justify-between">
 				<span class="text-slate-500">Payload Weight:</span>
-				<span class="text-lg font-bold text-indigo-600 dark:text-indigo-400"
-					>{assetSizes[selectedAssetType].sizeKb} KB</span
-				>
+				<span class="text-lg font-bold text-indigo-600 dark:text-indigo-400">
+					{assetSizes[selectedAssetType].sizeKb} KB
+				</span>
 			</div>
 			<div class="flex items-center justify-between">
 				<span class="text-slate-500">Compression Efficiency:</span>
-				<span class="text-base font-semibold text-emerald-600 dark:text-emerald-400"
-					>{assetSizes[selectedAssetType].compression}</span
-				>
+				<span class="text-base font-semibold text-emerald-600 dark:text-emerald-400">
+					{assetSizes[selectedAssetType].compression}
+				</span>
 			</div>
 			<div class="flex items-center justify-between">
 				<span class="text-slate-500">Format Profile:</span>
-				<span class="text-sm text-slate-700 dark:text-slate-300"
-					>{assetSizes[selectedAssetType].format}</span
-				>
+				<span class="text-sm text-slate-700 dark:text-slate-300">
+					{assetSizes[selectedAssetType].format}
+				</span>
 			</div>
 		</div>
 	</div>

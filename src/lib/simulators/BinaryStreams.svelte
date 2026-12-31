@@ -56,9 +56,9 @@
 		</div>
 
 		<div class="space-y-2">
-			<label for="raw-input" class="text-sm font-bold text-slate-700 dark:text-slate-300"
-				>Input String Payload:</label
-			>
+			<label for="raw-input" class="text-sm font-bold text-slate-700 dark:text-slate-300">
+				Input String Payload:
+			</label>
 			<input
 				id="raw-input"
 				type="text"

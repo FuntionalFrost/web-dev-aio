@@ -48,9 +48,9 @@
 		<div
 			class="flex items-center justify-between border-b border-slate-200/80 pb-2.5 dark:border-slate-800/80"
 		>
-			<span class="font-bold tracking-wider text-slate-900 uppercase dark:text-white"
-				>Theme & Palette</span
-			>
+			<span class="font-bold tracking-wider text-slate-900 uppercase dark:text-white">
+				Theme & Palette
+			</span>
 			<div class="flex items-center gap-1">
 				{#each ['light', 'dark', 'system'] as const as mode (mode)}
 					<button
@@ -84,9 +84,9 @@
 		<div class="space-y-1.5">
 			<div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
 				<span class="font-semibold tracking-wider uppercase">Accent Color</span>
-				<span class="font-bold text-primary-600 capitalize dark:text-primary-400"
-					>{theme.accent}</span
-				>
+				<span class="font-bold text-primary-600 capitalize dark:text-primary-400">
+					{theme.accent}
+				</span>
 			</div>
 			<div class="grid grid-cols-7 gap-1.5">
 				{#each Object.entries(ACCENT_PALETTES) as [key, pal] (key)}
@@ -157,12 +157,13 @@
 		<div
 			class="flex items-center justify-between border-t border-slate-200/80 pt-2 text-[11px] text-slate-500 dark:border-slate-800/80"
 		>
-			<span class="font-mono"
-				>Press <kbd
+			<span class="font-mono">
+				Press <kbd
 					class="rounded border border-slate-300 px-1 py-0.5 font-mono text-[10px] dark:border-slate-700"
-					>T</kbd
-				> to toggle</span
-			>
+				>
+					T
+				</kbd> to toggle
+			</span>
 			<a
 				href="/theme"
 				onclick={() => (open = false)}

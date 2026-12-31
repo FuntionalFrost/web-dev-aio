@@ -226,9 +226,9 @@
 					<p class="mt-1 text-base font-bold text-indigo-600 dark:text-indigo-400">
 						{currentSession.activeOrg}
 					</p>
-					<span class="text-sm font-bold text-emerald-600 uppercase"
-						>Role: {currentSession.role}</span
-					>
+					<span class="text-sm font-bold text-emerald-600 uppercase">
+						Role: {currentSession.role}
+					</span>
 				</div>
 			</div>
 		</div>
@@ -271,14 +271,14 @@
 			<Alert color="success" title="Credential Enrolled in Hardware Enclave">
 				<div class="mt-1 space-y-1 font-mono text-sm">
 					<div>
-						ID: <span class="font-bold text-slate-900 dark:text-white"
-							>{simulatedCredential.id}</span
-						>
+						ID: <span class="font-bold text-slate-900 dark:text-white">
+							{simulatedCredential.id}
+						</span>
 					</div>
 					<div>
-						Attestation: <span class="font-bold text-slate-900 dark:text-white"
-							>Public Key Stored in Database</span
-						>
+						Attestation: <span class="font-bold text-slate-900 dark:text-white">
+							Public Key Stored in Database
+						</span>
 					</div>
 				</div>
 			</Alert>

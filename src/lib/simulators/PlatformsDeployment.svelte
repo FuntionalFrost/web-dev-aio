@@ -174,9 +174,9 @@ node --experimental-sea-config sea-config.json`,
 				<div
 					class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 dark:border-indigo-900 dark:bg-indigo-950/40"
 				>
-					<span class="text-sm font-bold text-indigo-600 uppercase dark:text-indigo-400"
-						>Cold Start Latency:</span
-					>
+					<span class="text-sm font-bold text-indigo-600 uppercase dark:text-indigo-400">
+						Cold Start Latency:
+					</span>
 					<p class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
 						{platforms[selectedPlatform].coldStart}
 					</p>
@@ -184,9 +184,9 @@ node --experimental-sea-config sea-config.json`,
 				<div
 					class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/40"
 				>
-					<span class="text-sm font-bold text-emerald-600 uppercase dark:text-emerald-400"
-						>Bandwidth / Egress:</span
-					>
+					<span class="text-sm font-bold text-emerald-600 uppercase dark:text-emerald-400">
+						Bandwidth / Egress:
+					</span>
 					<p class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
 						{platforms[selectedPlatform].egressCost}
 					</p>
@@ -196,15 +196,15 @@ node --experimental-sea-config sea-config.json`,
 			<div class="space-y-1.5 text-sm">
 				<div class="flex items-center justify-between gap-2">
 					<span class="shrink-0 font-bold text-slate-500">SvelteKit Config:</span>
-					<span class="truncate font-bold text-indigo-600 dark:text-indigo-400"
-						>{platforms[selectedPlatform].deploySvelteKit}</span
-					>
+					<span class="truncate font-bold text-indigo-600 dark:text-indigo-400">
+						{platforms[selectedPlatform].deploySvelteKit}
+					</span>
 				</div>
 				<div class="flex items-center justify-between gap-2">
 					<span class="shrink-0 font-bold text-slate-500">Nuxt Nitro Preset:</span>
-					<span class="truncate font-bold text-emerald-600 dark:text-emerald-400"
-						>{platforms[selectedPlatform].deployNuxt}</span
-					>
+					<span class="truncate font-bold text-emerald-600 dark:text-emerald-400">
+						{platforms[selectedPlatform].deployNuxt}
+					</span>
 				</div>
 			</div>
 

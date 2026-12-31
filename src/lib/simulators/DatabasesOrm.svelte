@@ -144,7 +144,7 @@
 		<!-- Engine Selector Tabs -->
 		<div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
 			{#each Object.keys(ENGINE_PROFILES) as DbEngine[] as engineKey (engineKey)}
-				{@const p = ENGINE_PROFILES[engineKey]}
+				{const p = $derived(ENGINE_PROFILES[engineKey])}
 				<button
 					onclick={() => (activeEngine = engineKey)}
 					class="min-w-0 rounded-xl border p-2.5 text-center text-sm font-bold transition-all {activeEngine ===
@@ -168,9 +168,9 @@
 				class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800"
 			>
 				<div>
-					<span class="text-base font-bold text-slate-900 dark:text-white"
-						>{selectedProfile.name}</span
-					>
+					<span class="text-base font-bold text-slate-900 dark:text-white">
+						{selectedProfile.name}
+					</span>
 					<span
 						class="ml-2 rounded-md bg-indigo-100 px-2 py-0.5 text-sm font-bold text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300"
 					>
@@ -190,39 +190,39 @@
 				<div
 					class="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
 				>
-					<span class="block text-sm font-bold text-slate-500 uppercase dark:text-slate-400"
-						>Transport Protocol:</span
-					>
-					<span class="mt-1 block font-bold text-slate-900 dark:text-white"
-						>{selectedProfile.transport}</span
-					>
+					<span class="block text-sm font-bold text-slate-500 uppercase dark:text-slate-400">
+						Transport Protocol:
+					</span>
+					<span class="mt-1 block font-bold text-slate-900 dark:text-white">
+						{selectedProfile.transport}
+					</span>
 				</div>
 				<div
 					class="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
 				>
-					<span class="block text-sm font-bold text-slate-500 uppercase dark:text-slate-400"
-						>Edge Compatibility:</span
-					>
-					<span class="mt-1 block font-bold text-slate-900 dark:text-white"
-						>{selectedProfile.edgeCompatibility}</span
-					>
+					<span class="block text-sm font-bold text-slate-500 uppercase dark:text-slate-400">
+						Edge Compatibility:
+					</span>
+					<span class="mt-1 block font-bold text-slate-900 dark:text-white">
+						{selectedProfile.edgeCompatibility}
+					</span>
 				</div>
 				<div
 					class="rounded-xl border border-slate-200 bg-white p-3 sm:col-span-2 dark:border-slate-800 dark:bg-slate-900"
 				>
-					<span class="block text-sm font-bold text-slate-500 uppercase dark:text-slate-400"
-						>Replication & Branching:</span
-					>
-					<span class="mt-1 block font-bold text-slate-900 dark:text-white"
-						>{selectedProfile.replication}</span
-					>
+					<span class="block text-sm font-bold text-slate-500 uppercase dark:text-slate-400">
+						Replication & Branching:
+					</span>
+					<span class="mt-1 block font-bold text-slate-900 dark:text-white">
+						{selectedProfile.replication}
+					</span>
 				</div>
 			</div>
 
 			<div class="space-y-1.5 pt-2">
-				<span class="text-sm font-bold text-slate-500 uppercase dark:text-slate-400"
-					>Drizzle Driver Initialisation:</span
-				>
+				<span class="text-sm font-bold text-slate-500 uppercase dark:text-slate-400">
+					Drizzle Driver Initialisation:
+				</span>
 				<pre
 					class="overflow-x-auto rounded-xl border border-slate-200 bg-white p-3.5 text-sm font-bold text-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-indigo-300">{selectedProfile.codeSample}</pre>
 			</div>
@@ -235,9 +235,9 @@
 	<div class="space-y-4 font-mono text-sm sm:text-base">
 		<div class="grid grid-cols-1 gap-3 text-slate-600 sm:grid-cols-3 dark:text-slate-400">
 			<div>
-				<label for="role-filter" class="mb-1 block font-bold text-slate-700 dark:text-slate-300"
-					>Filter Role</label
-				>
+				<label for="role-filter" class="mb-1 block font-bold text-slate-700 dark:text-slate-300">
+					Filter Role
+				</label>
 				<select
 					id="role-filter"
 					bind:value={selectedRole}
@@ -249,9 +249,9 @@
 				</select>
 			</div>
 			<div>
-				<label for="min-rep" class="mb-1 block font-bold text-slate-700 dark:text-slate-300"
-					>Min Rep: {minReputation}</label
-				>
+				<label for="min-rep" class="mb-1 block font-bold text-slate-700 dark:text-slate-300">
+					Min Rep: {minReputation}
+				</label>
 				<input
 					id="min-rep"
 					type="range"
@@ -263,9 +263,9 @@
 				/>
 			</div>
 			<div>
-				<label for="limit-val" class="mb-1 block font-bold text-slate-700 dark:text-slate-300"
-					>Limit: {queryLimit}</label
-				>
+				<label for="limit-val" class="mb-1 block font-bold text-slate-700 dark:text-slate-300">
+					Limit: {queryLimit}
+				</label>
 				<input
 					id="limit-val"
 					type="range"
@@ -283,12 +283,12 @@
 			<div
 				class="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800"
 			>
-				<span class="text-sm font-bold tracking-wider text-slate-500 uppercase"
-					>Compiled SQL ({selectedProfile.dialect}):</span
-				>
-				<span class="text-sm font-bold text-indigo-600 dark:text-indigo-400"
-					>Drizzle AST Output</span
-				>
+				<span class="text-sm font-bold tracking-wider text-slate-500 uppercase">
+					Compiled SQL ({selectedProfile.dialect}):
+				</span>
+				<span class="text-sm font-bold text-indigo-600 dark:text-indigo-400">
+					Drizzle AST Output
+				</span>
 			</div>
 			<pre
 				class="mt-3 text-sm font-bold whitespace-pre-wrap text-indigo-600 sm:text-base dark:text-indigo-300">{compiledSQL}</pre>
@@ -302,9 +302,9 @@
 		<div
 			class="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800"
 		>
-			<span class="text-sm font-bold text-slate-700 sm:text-base dark:text-slate-300"
-				>TCP Pool Capacity</span
-			>
+			<span class="text-sm font-bold text-slate-700 sm:text-base dark:text-slate-300">
+				TCP Pool Capacity
+			</span>
 			<div class="flex gap-2">
 				<button
 					onclick={simulateSpike}

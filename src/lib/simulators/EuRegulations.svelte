@@ -48,9 +48,9 @@
 				<span class="text-xs font-bold text-slate-700 dark:text-slate-300">
 					GDPR Data Subject Access Request (DSAR) Engine
 				</span>
-				<span class="text-xs font-bold text-indigo-600 dark:text-indigo-400"
-					>Articles 15, 17 & 20</span
-				>
+				<span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+					Articles 15, 17 & 20
+				</span>
 			</div>
 
 			<div class="grid grid-cols-3 gap-2">

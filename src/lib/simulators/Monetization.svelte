@@ -160,9 +160,9 @@
 			>
 				<span class="font-bold text-emerald-500">✓</span>
 				<div>
-					<span class="font-bold text-slate-800 dark:text-slate-200"
-						>1. GDPR / UK DPA Privacy Policy:</span
-					>
+					<span class="font-bold text-slate-800 dark:text-slate-200">
+						1. GDPR / UK DPA Privacy Policy:
+					</span>
 					<p class="text-sm text-slate-600 dark:text-slate-400">
 						Discloses all data processors (Cloudflare, Polar, Neon) and retention windows.
 					</p>
@@ -173,9 +173,9 @@
 			>
 				<span class="font-bold text-emerald-500">✓</span>
 				<div>
-					<span class="font-bold text-slate-800 dark:text-slate-200"
-						>2. Terms of Service & Liability Shield:</span
-					>
+					<span class="font-bold text-slate-800 dark:text-slate-200">
+						2. Terms of Service & Liability Shield:
+					</span>
 					<p class="text-sm text-slate-600 dark:text-slate-400">
 						Includes warranty disclaimers, limitation of liability, and IP copyright clauses.
 					</p>
@@ -186,9 +186,9 @@
 			>
 				<span class="font-bold text-emerald-500">✓</span>
 				<div>
-					<span class="font-bold text-slate-800 dark:text-slate-200"
-						>3. Impressum / Legal Notice (EU/UK):</span
-					>
+					<span class="font-bold text-slate-800 dark:text-slate-200">
+						3. Impressum / Legal Notice (EU/UK):
+					</span>
 					<p class="text-sm text-slate-600 dark:text-slate-400">
 						Provides registered business address, contact email, and VAT ID where applicable.
 					</p>
@@ -199,9 +199,9 @@
 			>
 				<span class="font-bold text-emerald-500">✓</span>
 				<div>
-					<span class="font-bold text-slate-800 dark:text-slate-200"
-						>4. DSAR & Right to Erasure:</span
-					>
+					<span class="font-bold text-slate-800 dark:text-slate-200">
+						4. DSAR & Right to Erasure:
+					</span>
 					<p class="text-sm text-slate-600 dark:text-slate-400">
 						Self-service account deletion and JSON profile data export buttons.
 					</p>
@@ -212,9 +212,9 @@
 			>
 				<span class="font-bold text-emerald-500">✓</span>
 				<div>
-					<span class="font-bold text-slate-800 dark:text-slate-200"
-						>5. Security Contact (RFC 9116):</span
-					>
+					<span class="font-bold text-slate-800 dark:text-slate-200">
+						5. Security Contact (RFC 9116):
+					</span>
 					<p class="text-sm text-slate-600 dark:text-slate-400">
 						Published <code>/.well-known/security.txt</code> for vulnerability disclosure.
 					</p>

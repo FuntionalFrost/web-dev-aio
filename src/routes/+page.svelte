@@ -65,7 +65,7 @@
 		</Button>
 
 		{#each TRACK_ORDER as track (track)}
-			{@const count = curriculum.filter((m) => m.track === track).length}
+			{const count = $derived(curriculum.filter((m) => m.track === track).length)}
 			<Button
 				variant={activeTrack === track ? 'solid' : 'subtle'}
 				color={activeTrack === track ? 'primary' : 'neutral'}
@@ -156,15 +156,19 @@
 				href="https://yaxa.vercel.app"
 				target="_blank"
 				rel="noreferrer"
-				class="font-bold text-primary-600 hover:underline dark:text-primary-400">yaxa-svelte</a
+				class="font-bold text-primary-600 hover:underline dark:text-primary-400"
 			>
+				yaxa-svelte
+			</a>
 			&
 			<a
 				href="https://svelte.dev"
 				target="_blank"
 				rel="noreferrer"
-				class="font-bold text-primary-600 hover:underline dark:text-primary-400">Svelte 5</a
+				class="font-bold text-primary-600 hover:underline dark:text-primary-400"
 			>
+				Svelte 5
+			</a>
 		</div>
 		<span class="hidden text-slate-300 sm:inline dark:text-slate-700">•</span>
 		<a

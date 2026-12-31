@@ -50,9 +50,9 @@
 <LabCard title="IEEE-754 Precision Accumulator" badge="Float Precision">
 	<div class="space-y-4 font-mono text-sm">
 		<div class="flex items-center justify-between">
-			<span class="text-sm font-bold text-slate-600 dark:text-slate-300"
-				>Active Array: [{numbers.join(', ')}]</span
-			>
+			<span class="text-sm font-bold text-slate-600 dark:text-slate-300">
+				Active Array: [{numbers.join(', ')}]
+			</span>
 			<div class="flex gap-2">
 				<button
 					onclick={() => (numbers = [...numbers, 0.1])}
@@ -71,17 +71,17 @@
 
 		<div class="grid grid-cols-2 gap-4">
 			<div class="rounded-2xl border border-amber-500/30 bg-amber-50/50 p-4 dark:bg-amber-950/20">
-				<span class="text-sm font-bold text-amber-700 uppercase dark:text-amber-400"
-					>Standard reduce(+)</span
-				>
+				<span class="text-sm font-bold text-amber-700 uppercase dark:text-amber-400">
+					Standard reduce(+)
+				</span>
 				<p class="mt-1 text-lg font-bold text-amber-900 dark:text-amber-200">{standardSum}</p>
 			</div>
 			<div
 				class="rounded-2xl border border-emerald-500/30 bg-emerald-50/50 p-4 dark:bg-emerald-950/20"
 			>
-				<span class="text-sm font-bold text-emerald-700 uppercase dark:text-emerald-400"
-					>Math.sumPrecise()</span
-				>
+				<span class="text-sm font-bold text-emerald-700 uppercase dark:text-emerald-400">
+					Math.sumPrecise()
+				</span>
 				<p class="mt-1 text-lg font-bold text-emerald-900 dark:text-emerald-200">
 					{preciseSum}
 				</p>

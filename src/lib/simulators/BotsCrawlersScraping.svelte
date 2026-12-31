@@ -257,8 +257,10 @@
 			</div>
 			<p class="text-xs text-slate-600 dark:text-slate-400">
 				Live preview of how an AI crawler or LLM coding assistant reasons, invokes tools, and parses <code
-					class="rounded bg-slate-200 px-1 py-0.5 dark:bg-slate-800">/llms.txt</code
-				> when inspecting Web Engine 2026.
+					class="rounded bg-slate-200 px-1 py-0.5 dark:bg-slate-800"
+				>
+					/llms.txt
+				</code> when inspecting Web Engine 2026.
 			</p>
 			<AiChat
 				messages={chatMessages}

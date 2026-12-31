@@ -58,9 +58,9 @@
 		<div
 			class="space-y-2 rounded-2xl border border-slate-200 bg-slate-900 p-4 text-slate-100 dark:border-slate-800"
 		>
-			<span class="text-sm font-bold text-slate-500 uppercase dark:text-slate-400"
-				>Generated Content-Security-Policy Header:</span
-			>
+			<span class="text-sm font-bold text-slate-500 uppercase dark:text-slate-400">
+				Generated Content-Security-Policy Header:
+			</span>
 			<pre
 				class="overflow-x-auto text-sm whitespace-pre-wrap text-emerald-400 sm:text-sm">{generatedCspHeader}</pre>
 		</div>
@@ -102,9 +102,9 @@
 				<div
 					class="w-full rounded-2xl border-2 border-indigo-600 bg-indigo-50 p-6 text-center shadow-xl transition-all dark:bg-indigo-950/50"
 				>
-					<span class="text-sm font-bold text-indigo-700 uppercase dark:text-indigo-300"
-						>Expanded Spatial Hero</span
-					>
+					<span class="text-sm font-bold text-indigo-700 uppercase dark:text-indigo-300">
+						Expanded Spatial Hero
+					</span>
 					<p class="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
 						Smooth View Transition Target
 					</p>

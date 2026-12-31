@@ -91,9 +91,9 @@
 				<div
 					class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 dark:border-indigo-900 dark:bg-indigo-950/40"
 				>
-					<span class="text-sm font-bold text-indigo-600 uppercase dark:text-indigo-400"
-						>TTFB (Time to First Byte):</span
-					>
+					<span class="text-sm font-bold text-indigo-600 uppercase dark:text-indigo-400">
+						TTFB (Time to First Byte):
+					</span>
 					<p class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
 						{comparisonData[selectedStrategy].ttfb}
 					</p>
@@ -101,9 +101,9 @@
 				<div
 					class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/40"
 				>
-					<span class="text-sm font-bold text-emerald-600 uppercase dark:text-emerald-400"
-						>FCP (First Contentful Paint):</span
-					>
+					<span class="text-sm font-bold text-emerald-600 uppercase dark:text-emerald-400">
+						FCP (First Contentful Paint):
+					</span>
 					<p class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
 						{comparisonData[selectedStrategy].fcp}
 					</p>

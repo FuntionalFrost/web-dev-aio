@@ -138,8 +138,9 @@
 				<div class="text-center font-mono">
 					<span
 						class="text-sm font-bold tracking-widest text-indigo-600 uppercase dark:text-indigo-400"
-						>3D Matrix Node</span
 					>
+						3D Matrix Node
+					</span>
 					<p class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Spatial Engine</p>
 				</div>
 			</div>

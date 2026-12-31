@@ -140,9 +140,9 @@
 	<div
 		class="rounded-2xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm dark:border-slate-800 dark:bg-slate-950"
 	>
-		<span class="text-sm font-bold tracking-wider text-slate-400 uppercase"
-			>Typed RPC Server Response:</span
-		>
+		<span class="text-sm font-bold tracking-wider text-slate-400 uppercase">
+			Typed RPC Server Response:
+		</span>
 		<pre
 			class="mt-2 overflow-x-auto text-sm whitespace-pre-wrap text-indigo-600 dark:text-indigo-300">{rpcResponse ||
 				'// Inferred payload will appear here after RPC dispatch...'}</pre>

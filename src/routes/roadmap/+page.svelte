@@ -102,10 +102,11 @@
 	<!-- Mobile / Tablet Vertical Skill List -->
 	<div class="space-y-3 p-6 lg:hidden">
 		{#each treeData as node (node.id)}
-			{@const isCompleted = progress.completedNodes.includes(node.id)}
-			{@const isUnlocked =
+			{const isCompleted = $derived(progress.completedNodes.includes(node.id))}
+			{const isUnlocked = $derived(
 				node.prerequisites.length === 0 ||
-				node.prerequisites.every((id) => progress.completedNodes.includes(id))}
+					node.prerequisites.every((id) => progress.completedNodes.includes(id))
+			)}
 			<button
 				type="button"
 				onclick={() => handleOpenDetails(node)}
@@ -157,11 +158,12 @@
 			</svg>
 
 			{#each treeData as node (node.id)}
-				{@const center = getNodeCenter(node.row, node.col)}
-				{@const isCompleted = progress.completedNodes.includes(node.id)}
-				{@const isUnlocked =
+				{const center = $derived(getNodeCenter(node.row, node.col))}
+				{const isCompleted = $derived(progress.completedNodes.includes(node.id))}
+				{const isUnlocked = $derived(
 					node.prerequisites.length === 0 ||
-					node.prerequisites.every((id) => progress.completedNodes.includes(id))}
+						node.prerequisites.every((id) => progress.completedNodes.includes(id))
+				)}
 
 				<div
 					class="absolute -translate-x-1/2 -translate-y-1/2"
@@ -228,9 +230,9 @@
 				<div
 					class="w-fit rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400"
 				>
-					Estimated Focus: <strong class="text-slate-900 dark:text-slate-200"
-						>{selectedNode.duration}</strong
-					>
+					Estimated Focus: <strong class="text-slate-900 dark:text-slate-200">
+						{selectedNode.duration}
+					</strong>
 				</div>
 
 				{#if selectedNode.labHref && selectedNode.labTitle}
@@ -274,10 +276,11 @@
 
 		{#snippet footer()}
 			{#if selectedNode}
-				{@const isCompleted = progress.completedNodes.includes(selectedNode.id)}
-				{@const isUnlocked =
+				{const isCompleted = $derived(progress.completedNodes.includes(selectedNode.id))}
+				{const isUnlocked = $derived(
 					selectedNode.prerequisites.length === 0 ||
-					selectedNode.prerequisites.every((id) => progress.completedNodes.includes(id))}
+						selectedNode.prerequisites.every((id) => progress.completedNodes.includes(id))
+				)}
 				<Button
 					disabled={!isUnlocked}
 					color={isCompleted ? 'success' : 'primary'}

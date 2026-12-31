@@ -86,11 +86,12 @@
 					<div>
 						<span
 							class="block text-sm font-bold tracking-tight text-slate-900 sm:text-base dark:text-white"
-							>{SITE.name}</span
 						>
-						<span class="block font-mono text-sm text-slate-500 dark:text-slate-400"
-							>Engineering Labs</span
-						>
+							{SITE.name}
+						</span>
+						<span class="block font-mono text-sm text-slate-500 dark:text-slate-400">
+							Engineering Labs
+						</span>
 					</div>
 				</a>
 
@@ -104,7 +105,7 @@
 							</span>
 							<div class="space-y-1">
 								{#each group.modules as mod (mod.id)}
-									{@const active = cleanPath(page.url.pathname) === cleanPath(mod.href)}
+									{const active = $derived(cleanPath(page.url.pathname) === cleanPath(mod.href))}
 									<a
 										href={mod.href}
 										class="flex items-center rounded-xl px-3 py-2 text-sm font-medium transition {active
@@ -155,8 +156,9 @@
 							target="_blank"
 							rel="noreferrer"
 							class="font-bold text-primary-600 hover:underline dark:text-primary-400"
-							>yaxa-svelte</a
-						> & Svelte 5
+						>
+							yaxa-svelte
+						</a> & Svelte 5
 					</div>
 					<a
 						href="https://github.com/FuntionalFrost/web-dev-aio"
@@ -186,9 +188,9 @@
 					>
 						26
 					</div>
-					<span class="text-sm font-bold tracking-wider text-slate-900 uppercase dark:text-white"
-						>Curriculum Tracks</span
-					>
+					<span class="text-sm font-bold tracking-wider text-slate-900 uppercase dark:text-white">
+						Curriculum Tracks
+					</span>
 				</div>
 			{/snippet}
 
@@ -202,8 +204,9 @@
 							target="_blank"
 							rel="noreferrer"
 							class="font-bold text-primary-600 hover:underline dark:text-primary-400"
-							>yaxa-svelte</a
-						> & Svelte 5
+						>
+							yaxa-svelte
+						</a> & Svelte 5
 					</div>
 					<a
 						href="https://github.com/FuntionalFrost/web-dev-aio"
@@ -228,7 +231,7 @@
 						</span>
 						<div class="space-y-1">
 							{#each group.modules as mod (mod.id)}
-								{@const active = cleanPath(page.url.pathname) === cleanPath(mod.href)}
+								{const active = $derived(cleanPath(page.url.pathname) === cleanPath(mod.href))}
 								<a
 									href={mod.href}
 									onclick={() => (mobileDrawerOpen = false)}

@@ -120,9 +120,9 @@
 						<span>RFC Onion-Location</span>
 					</div>
 					<div class="rounded-xl bg-slate-900 p-3 text-xs text-purple-300">
-						<code
-							>Onion-Location: http://engine2026labsq4m6b5...onion/security/anonymity-oblivious</code
-						>
+						<code>
+							Onion-Location: http://engine2026labsq4m6b5...onion/security/anonymity-oblivious
+						</code>
 					</div>
 					<p class="text-xs text-slate-600 dark:text-slate-400">
 						Tor Browser automatically offers seamless 6-hop end-to-end encrypted onion routing

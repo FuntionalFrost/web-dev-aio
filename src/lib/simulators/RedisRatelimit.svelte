@@ -83,9 +83,9 @@
 			<div
 				class="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950"
 			>
-				<span class="text-sm font-bold tracking-wider text-slate-400 uppercase"
-					>Remaining Quota:</span
-				>
+				<span class="text-sm font-bold tracking-wider text-slate-400 uppercase">
+					Remaining Quota:
+				</span>
 				<p
 					class="mt-1 text-2xl font-bold {remainingRequests === 0
 						? 'text-rose-600 dark:text-rose-400'
@@ -97,9 +97,9 @@
 			<div
 				class="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950"
 			>
-				<span class="text-sm font-bold tracking-wider text-slate-400 uppercase"
-					>Active Window Slots:</span
-				>
+				<span class="text-sm font-bold tracking-wider text-slate-400 uppercase">
+					Active Window Slots:
+				</span>
 				<div class="mt-3 flex gap-1.5">
 					{#each Array(maxLimit) as _, i (`slot-${i}`)}
 						<span
@@ -122,9 +122,9 @@
 			<div
 				class="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950"
 			>
-				<span class="text-sm font-bold tracking-wider text-slate-400 uppercase"
-					>Edge Gateway Response Log:</span
-				>
+				<span class="text-sm font-bold tracking-wider text-slate-400 uppercase">
+					Edge Gateway Response Log:
+				</span>
 				<div class="mt-2.5 space-y-2">
 					{#each requestLogs as log (log.id)}
 						<div
@@ -148,5 +148,5 @@
 				</div>
 			</div>
 		</div>
-	</div></LabCard
->
+	</div>
+</LabCard>
