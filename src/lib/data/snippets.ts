@@ -204,6 +204,8 @@ jobs:
         run: pnpm lint
         # Or unified Rust linter/formatter with Biome:
         # run: pnpm exec biome ci .
+        # Or Vite+ unified Oxlint + Oxfmt + Vite Task:
+        # run: vp check
 
       - name: Static Build & Prerender
         run: pnpm build`
@@ -214,7 +216,7 @@ jobs:
 	// ==========================================
 	'runtimes/engines': {
 		lang: 'typescript',
-		code: `// Modern Runtimes Comparison: Node.js 26 vs Bun 1.2 vs Deno 2.2
+		code: `// Modern Runtimes Comparison: Node.js 26 vs Bun 1.5+ vs Deno 2.2
 
 // 1. Native Web Standards (Universal across all runtimes)
 const response = new Response(JSON.stringify({ runtime: 'Universal' }), {
@@ -222,7 +224,11 @@ const response = new Response(JSON.stringify({ runtime: 'Universal' }), {
 });
 
 // 2. Runtime Specific Primitives:
-// Bun: High performance native HTTP server
+// Bun 1.5+ All-in-One CLI & Native HTTP Server:
+// bun install | bun run dev | bun test --coverage
+// bun check | bun lint --fix | bun fmt --check
+// bun build ./src/index.ts --outdir ./dist
+// bun build --compile ./src/index.ts --outfile app
 // export default {
 //   port: 3000,
 //   fetch(req) { return new Response("Bun Server running!"); }
@@ -268,6 +274,13 @@ export default defineConfig({
     "./theme": "./dist/theme.css"
   }
 }
+
+// tsdown.config.ts (Rolldown-powered library bundler)
+// import { defineConfig } from 'tsdown';
+// export default defineConfig({ entry: ['src/index.ts'], dts: true, format: ['esm'] });
+
+// Vite+ (vp) Unified VoidZero CLI:
+// vp dev | vp build | vp test | vp lint (Oxlint) | vp fmt (Oxfmt) | vp pack (tsdown) | vp run (Vite Task)
 */`
 	},
 

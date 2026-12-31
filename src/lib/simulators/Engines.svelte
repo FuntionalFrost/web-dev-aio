@@ -22,15 +22,15 @@
 	> = {
 		bun: {
 			name: 'Bun',
-			version: '1.2+',
+			version: '1.5+',
 			engine: 'JavaScriptCore (WebKit) + Zig',
 			coldStartMs: 4.5,
 			installSpeedSec: 0.35,
 			securityModel: 'Direct OS access, high-throughput IPC',
 			highlights: [
-				'Built-in bundler, test runner & package manager',
-				'Native Web APIs (fetch, WebSocket, Streams)',
-				'Zero-transpilation TypeScript & JSX execution'
+				'All-in-one CLI: bun run, bun install, bun test, and bun build / --compile',
+				'Native quality tools: bun check (tsc), bun lint (1,000+ rules), and bun fmt',
+				'Native Web APIs (fetch, WebSocket, Streams) & zero-transpilation TS/JSX'
 			],
 			sparklineCold: [18, 12, 7, 4.5],
 			sparklineInstall: [1.8, 1.2, 0.6, 0.35]
@@ -69,10 +69,14 @@
 
 	const terminalProfiles: Record<RuntimeKey, TerminalLine[]> = {
 		bun: [
+			{ prompt: '~/app $', command: 'bun install && bun run dev' },
+			{ output: '+ 42 packages installed in 35ms | dev server ready' },
+			{ prompt: '~/app $', command: 'bun check && bun lint && bun fmt --check' },
+			{ output: '✓ Types, 1,000+ lint rules & formatting verified in 48ms' },
 			{ prompt: '~/app $', command: 'bun test --coverage' },
 			{ output: '✓ 37 test suites passed in 12.4ms (100% statement coverage)' },
-			{ prompt: '~/app $', command: 'bun add yaxa-svelte@latest' },
-			{ output: '+ yaxa-svelte@2.16.0 [saved 4 pkgs in 21ms]' }
+			{ prompt: '~/app $', command: 'bun build --compile ./src/index.ts --outfile app' },
+			{ output: '✓ Compiled standalone binary ./app (58.2 MB)' }
 		],
 		deno: [
 			{ prompt: '~/app $', command: 'deno task check' },

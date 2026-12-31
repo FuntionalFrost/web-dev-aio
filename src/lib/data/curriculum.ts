@@ -138,12 +138,14 @@ export const curriculum: CurriculumModule[] = [
 			'pnpm-workspace',
 			'catalog: Protocol',
 			'Biome',
+			'Vite+ (Oxlint / Oxfmt)',
+			'Vite Task',
 			'ci.yml Matrix',
 			'GitHub Actions',
 			'Strict Lockfiles'
 		],
 		description:
-			'Configure high-speed PNPM workspaces using the catalog protocol, immutable lockfile validation, unified Biome (biome check) or ESLint/Prettier linting, and multi-OS GitHub Actions CI matrix pipelines.'
+			'Configure high-speed PNPM workspaces using the catalog protocol, immutable lockfile validation, unified Vite+ (vp check, Vite Task) / Biome / ESLint+Prettier quality gates, and multi-OS GitHub Actions CI matrix pipelines.'
 	},
 
 	// ==========================================
@@ -158,7 +160,9 @@ export const curriculum: CurriculumModule[] = [
 		tech: [
 			'Node.js 26 LTS',
 			'node --test / --watch / --check',
-			'Bun 1.2',
+			'Bun 1.5+',
+			'bun check / lint / fmt',
+			'bun build / compile',
 			'Deno 2.2',
 			'Granular Permissions',
 			'Cold Starts',
@@ -175,13 +179,17 @@ export const curriculum: CurriculumModule[] = [
 		category: 'Build & Packaging',
 		tech: [
 			'Vite 8 / Rolldown',
+			'Vite+',
+			'tsdown',
+			'Oxlint & Oxfmt',
+			'Vite Task',
 			'HMR Pipelines',
 			'TypeScript d.ts',
 			'unbuild',
 			'package.json exports'
 		],
 		description:
-			'Understand Vite 8 next-gen bundling internals, lightning-fast HMR, TypeScript declaration generation, and multi-format npm library packaging with exports.'
+			'Understand Vite 8 and Vite+ (vp) next-gen bundling with Rolldown, tsdown library packaging, Oxlint/Oxfmt, Vite Task monorepo caching, lightning-fast HMR, and package.json exports.'
 	},
 	{
 		id: 'runtime-nitro-hono',
